@@ -344,6 +344,23 @@ body.pagelayout-mycourses {
     border-radius: 0 $border-radius-lg $border-radius-lg 0;
 }
 
+// Room the page keeps beside a closed panel for its tab (aula-sitio.scss). Boost keeps less.
+$rsmax-tab-room: 6.5rem;
+
+// Where a tab hangs when only the other panel is open: the edge of the content column plus Boost's
+// gap, which the mixin below takes away again. Boost 5.3.1 has them as variables. Later 5.3 builds
+// anchor the panels from the room the page reserves for each of them and dropped those variables:
+// there the same places come from Boost's own anchor functions, with the room of the tab on the
+// closed side and shifted from the panel to the gap.
+@if global-variable-exists(drawer-anchor-right-open) {
+    $rsmax-anchor-right-open: $drawer-anchor-right-open !global;
+    $rsmax-anchor-left-open: $drawer-right-anchor-left-open !global;
+} @else {
+    $rsmax-anchor-shift: calc(#{$drawer-main-offset} - #{$drawer-main-gap});
+    $rsmax-anchor-right-open: drawer-left-anchor($rsmax-tab-room, $drawer-right-reserve, $rsmax-anchor-shift) !global;
+    $rsmax-anchor-left-open: drawer-right-anchor($drawer-left-reserve, $rsmax-tab-room, $rsmax-anchor-shift) !global;
+}
+
 // Where the tabs hang. Boost anchors them to the content column but leaves the room of an open
 // panel's padding in between, and the tab has its own margin on top of that: together, a gap of
 // 56px. Here the tab touches what it opens next to. $inset is how far inside the column the
@@ -364,11 +381,11 @@ body.pagelayout-mycourses {
     }
 
     &:has(#page.drawers.show-drawer-right):not(:has(#page.drawers.show-drawer-left)) .drawer-toggles .drawer-left-toggle {
-        right: Min(calc(#{$drawer-anchor-right-open} - #{$gap}), #{$edge});
+        right: Min(calc(#{$rsmax-anchor-right-open} - #{$gap}), #{$edge});
     }
 
     &:has(#page.drawers.show-drawer-left):not(:has(#page.drawers.show-drawer-right)) .drawer-toggles .drawer-right-toggle {
-        left: Min(calc(#{$drawer-right-anchor-left-open} - #{$gap}), #{$edge});
+        left: Min(calc(#{$rsmax-anchor-left-open} - #{$gap}), #{$edge});
     }
 }
 

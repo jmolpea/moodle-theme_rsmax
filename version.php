@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_rsmax';
-$plugin->version = 2026111500;
-$plugin->release = '1.4.3';
+$plugin->version = 2026112100;
+$plugin->release = '1.4.4';
 $plugin->maturity = MATURITY_STABLE;
 $plugin->requires = 2026100200;
 $plugin->supported = [503, 503];

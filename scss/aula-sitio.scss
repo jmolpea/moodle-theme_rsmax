@@ -23,10 +23,10 @@ body.rsmax-light #page {
    no reserva ese margen: sus bloques van a ancho completo. */
 @media (min-width: 768px) {
     body:not(.pagelayout-frontpage):has(.drawer-left-toggle) #page.drawers:not(.show-drawer-left) {
-        padding-left: 6.5rem;
+        padding-left: $rsmax-tab-room;
     }
     body:not(.pagelayout-frontpage):has(.drawer-right-toggle) #page.drawers:not(.show-drawer-right) {
-        padding-right: 6.5rem;
+        padding-right: $rsmax-tab-room;
     }
     .drawer-toggles .drawer-toggler .btn {
         background: #fff;

@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.4 (2026-11-21)
+
+- Fixed: the stylesheet did not compile on Moodle 5.3 builds after 5.3.1 («Undefined variable $drawer-anchor-right-open»), so Moodle served a fallback stylesheet without the theme. Boost now anchors the side panels from the room the page reserves for each of them and dropped two variables the theme used to place the panel tabs. The theme uses them when they exist and Boost's new anchor functions otherwise; on Moodle 5.3.0 and 5.3.1 the stylesheet is the same as before.
+
 ## 1.4.3 (2026-11-15)
 
 - Fixed: the presentation of a hidden or locked module was sent inside the course page, and its files were served, to people who could not open that module. Only the presentations of the modules a person may open are sent now; teachers still see them all.
