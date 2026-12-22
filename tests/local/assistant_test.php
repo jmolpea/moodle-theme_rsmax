@@ -77,7 +77,7 @@ final class assistant_test extends \advanced_testcase {
         $this->assertSame('site-index', $block->pagetypepattern);
         $this->assertEquals(0, $block->showinsubcontexts);
         // Open to visitors, which the block leaves off by default.
-        $this->assertEquals(1, unserialize(base64_decode($block->configdata))->visitors);
+        $this->assertEquals(1, unserialize_object(base64_decode($block->configdata))->visitors);
 
         // A course created now has its own assistant; the one of the site does not reach it.
         $course = $this->getDataGenerator()->create_course();

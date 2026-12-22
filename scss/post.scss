@@ -355,7 +355,9 @@ $rsmax-tab-room: 6.5rem;
 @if global-variable-exists(drawer-anchor-right-open) {
     $rsmax-anchor-right-open: $drawer-anchor-right-open !global;
     $rsmax-anchor-left-open: $drawer-right-anchor-left-open !global;
-} @else {
+}
+
+@if not global-variable-exists(drawer-anchor-right-open) {
     $rsmax-anchor-shift: calc(#{$drawer-main-offset} - #{$drawer-main-gap});
     $rsmax-anchor-right-open: drawer-left-anchor($rsmax-tab-room, $drawer-right-reserve, $rsmax-anchor-shift) !global;
     $rsmax-anchor-left-open: drawer-right-anchor($drawer-left-reserve, $rsmax-tab-room, $rsmax-anchor-shift) !global;
