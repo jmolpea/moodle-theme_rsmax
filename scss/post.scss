@@ -7473,6 +7473,11 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
         background-color: rgba($white, .12) !important; /* stylelint-disable-line declaration-no-important */
     }
 
+    // The icons of the gradebook are dark pictures.
+    .path-grade table img.icon {
+        filter: invert(1);
+    }
+
     // «Manage courses» is white with the text of the brand in both modes.
     .block_myoverview .whitebutton .btn-secondary {
         background: transparent;
@@ -9659,6 +9664,18 @@ body.rsmax-light {
         &:focus {
             color: color-contrast($primary);
             background-color: $primary;
+        }
+    }
+
+    // The icons are pictures: in dark mode they turn light with a filter, not with the colour of the text.
+    [data-bs-theme="dark"] & {
+        .drawer-toggles .drawer-toggler .btn:not(:hover, :focus) .icon {
+            filter: invert(1);
+        }
+
+        .activityiconcontainer .activityicon,
+        .activityiconcontainer .icon {
+            filter: brightness(0) invert(1) opacity(.8) !important; /* stylelint-disable-line declaration-no-important */
         }
     }
 

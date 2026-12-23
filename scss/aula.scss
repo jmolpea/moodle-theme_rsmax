@@ -2166,6 +2166,9 @@ body.rsmax-aula .course-content .activity-icon.activityiconcontainer {
 body.rsmax-aula .course-content .activity-icon .activityicon {
     filter: brightness(0) opacity(.55) !important;
 }
+[data-bs-theme="dark"] body.rsmax-aula .course-content .activity-icon .activityicon {
+    filter: brightness(0) invert(1) opacity(.8) !important;
+}
 /* Estado discreto, no un botón que compite con el nombre. */
 body.rsmax-aula .course-content .activity-completion .btn:not(.btn-subtle-success):not(.btn-success) {
     border: 1px solid var(--rsmax-t-dfe6e4) !important;
