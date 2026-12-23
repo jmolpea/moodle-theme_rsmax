@@ -76,6 +76,21 @@ if ($ADMIN->fulltree) {
         $name('manuallink'),
         \theme_rsmax\local\manual::description()
     ));
+    // Texts somebody gave a colour that is hard to read on its background: said here, before anything else.
+    $unreadable = array_map(
+        fn(array $problem): string => html_writer::tag('li', get_string('contrastproblem', 'theme_rsmax', [
+            'setting' => $name($problem['setting']),
+            'ratio' => format_float($problem['ratio'], 1),
+        ])),
+        \theme_rsmax\local\contrast::problems(get_config('theme_rsmax'))
+    );
+    if ($unreadable) {
+        $page->add(new admin_setting_heading('theme_rsmax/contrastproblems', '', html_writer::div(
+            html_writer::tag('p', $name('contrastproblems'))
+                . html_writer::tag('ul', implode('', $unreadable), ['class' => 'mb-0']),
+            'alert alert-warning'
+        )));
+    }
     $add($page, $heading('paletteinfo'));
     $palettes = ['custom' => get_string('palette:custom', 'theme_rsmax')];
     foreach (array_keys(THEME_RSMAX_PALETTES) as $palette) {
@@ -99,6 +114,8 @@ if ($ADMIN->fulltree) {
     ));
     $add($page, $select('roundness', array_keys(THEME_RSMAX_ROUNDNESS), 'soft'));
     $add($page, $checkbox('shadows', 1));
+    $add($page, $heading('messageinfo'));
+    $addcolours($page, 'messages');
     // Light and dark modes are switched on in Boost, which is where the code that reads the setting lives. Say so
     // here, with the names Boost gives the tab and the setting, because nobody looks for it in another theme.
     $colourmodes = get_config('theme_boost', 'enablecolourmodes') ? 'colourmodeson' : 'colourmodesoff';
@@ -182,6 +199,7 @@ if ($ADMIN->fulltree) {
         ['maxfiles' => 1, 'accepted_types' => ['image']]
     ));
     $add($page, $select('navbarstyle', ['light', 'dark', 'brand'], 'light'));
+    $addcolours($page, 'header');
     $heights = [];
     foreach ([28, 32, 36, 40, 48, 56] as $height) {
         $heights[$height] = $height . ' px';
@@ -231,6 +249,8 @@ if ($ADMIN->fulltree) {
     // Login.
     $page = new admin_settingpage('theme_rsmax_login', $name('loginsettings'));
     $add($page, $file('loginbackgroundimage', ['web_image']));
+    $add($page, $checkbox('loginpanel', 1));
+    $addcolours($page, 'login');
     $settings->add($page);
 
     // Dashboard.
@@ -241,6 +261,7 @@ if ($ADMIN->fulltree) {
     // Courses.
     $page = new admin_settingpage('theme_rsmax_course', $name('coursesettings'));
     $add($page, $checkbox('classroom', 1));
+    $addcolours($page, 'classroom');
     $add($page, $checkbox('courseheader', 1));
     $add($page, $checkbox('courseprogress', 1));
     $add($page, $checkbox('sectionprogress', 1));

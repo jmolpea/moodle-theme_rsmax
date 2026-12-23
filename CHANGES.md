@@ -1,5 +1,15 @@
 # Changes
 
+## 1.5.0 (2026-12-23)
+
+- Every text of the theme was measured against its background, and the ones that were hard to read are fixed: the chosen option in «Add an activity or resource», the title of the login page, «Delete» in the menus, tables with a dark row or cell, warning icons, carousel arrows, «Add section», focused outline buttons and hidden tabs.
+- Dark mode reaches the RSMAX classroom. The course pages used light backgrounds with light text; every colour of the classroom now has a dark counterpart, in all the palettes.
+- New colour settings, all empty by default, so a site looks the same until one is filled in: chosen option, headings, text, lines and borders, the four message colours, background and text of the menu, header of the general pages, bar between activities, colour of the classroom, start and end of the course background, and the panel of the login page, which can also be hidden.
+- The colours tab warns when a chosen colour is hard to read on its background, and names the setting.
+- Fixed: the guest notice and «Log in» no longer run off the header on phones, tablets and small laptops.
+- Fixed: the login background image was painted behind the form. It fills the panel beside it.
+- A menu with a light brand colour has dark text instead of white. Buttons painted in the accent colour of a block choose readable text too.
+
 ## 1.4.4 (2026-11-21)
 
 - Fixed: the stylesheet did not compile on Moodle 5.3 builds after 5.3.1 («Undefined variable $drawer-anchor-right-open»), so Moodle served a fallback stylesheet without the theme. Boost now anchors the side panels from the room the page reserves for each of them and dropped two variables the theme used to place the panel tabs. The theme uses them when they exist and Boost's new anchor functions otherwise; on Moodle 5.3.0 and 5.3.1 the stylesheet is the same as before.

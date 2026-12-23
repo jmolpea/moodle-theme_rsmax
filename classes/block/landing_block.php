@@ -18,6 +18,7 @@ namespace theme_rsmax\block;
 
 use core\url;
 use stdClass;
+use theme_rsmax\local\contrast;
 
 /**
  * Base class of the Pluginia landing blocks.
@@ -319,6 +320,10 @@ abstract class landing_block extends \block_base {
             $colour = self::clean_colour((string) $this->setting($setting));
             if ($colour !== '') {
                 $style .= $variable . ':' . $colour . ';';
+            }
+            if ($setting == 'customaccent' && preg_match('/^#[0-9a-f]{6}$/i', $colour)) {
+                // The text of the buttons painted in that colour.
+                $style .= '--pluginia-on-accent:' . (contrast::wants_white($colour, '#1a1a1a') ? '#ffffff' : '#1a1a1a') . ';';
             }
         }
         return $style;

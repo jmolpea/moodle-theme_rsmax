@@ -25,18 +25,18 @@
 
 body.rsmax-aula .rsx {
     /* — Tokens (heredan del tema) — */
-    --ink: #2b2624;                                /* texto principal y escenario */
-    --ink-2: #5b514c;                                /* texto secundario */
-    --ink-3: #8a7f78;                                /* metadatos */
-    --stage: #f1efeb;                                /* antes el oscuro; ahora tinte claro */
-    --on-stage: #2b2624;
-    --on-stage-2: #5b514c;
+    --ink: var(--rsmax-t-ink);                                /* texto principal y escenario */
+    --ink-2: var(--rsmax-t-5b514c);                                /* texto secundario */
+    --ink-3: var(--rsmax-t-756a63);                                /* metadatos */
+    --stage: var(--rsmax-t-f1efeb);                                /* antes el oscuro; ahora tinte claro */
+    --on-stage: var(--rsmax-t-ink);
+    --on-stage-2: var(--rsmax-t-5b514c);
     --paper: var(--rsmax-paper, #f6f1ea);
     --sheet: var(--rsmax-sheet, #fcfbf9);
     --key: var(--rsmax-key, #ece7e0);
     --line: var(--rsmax-line, rgba(43, 38, 36, .10));
     --accent: var(--rsmax-accent, #2dd4bf);           /* sobre oscuro, rellenos y marcas */
-    --accent-ink: #0d7466;                                /* turquesa legible sobre claro (5,4:1) */
+    --accent-ink: var(--rsmax-t-0d7466);                                /* turquesa legible sobre claro (5,4:1) */
     --accent-soft: var(--rsmax-accent-soft, rgba(45, 212, 191, .12));
     --ochre: var(--rsmax-partial, #c98a1f);
     --ochre-ink: var(--rsmax-partial-text, #8b6015);
@@ -361,7 +361,7 @@ body.rsmax-aula .rsx .rsx-done::before {
     top: -18px;
     font: 800 170px/1 Inter, sans-serif;
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(45, 212, 191, .45);
+    -webkit-text-stroke: 1.5px rgba(rsmax-tone(#2dd4bf), .45);
     pointer-events: none;
 }
 body.rsmax-aula .rsx .rsx-done .rsx-label {
@@ -697,7 +697,7 @@ body.rsmax-aula .rsx .rsx-brief {
     border-radius: var(--r);
     padding: 24px 26px;
     margin: 0 0 2em;
-    box-shadow: 0 1px 0 var(--line), 0 18px 32px -24px rgba(43, 38, 36, .35);
+    box-shadow: 0 1px 0 var(--line), 0 18px 32px -24px rgba($rsmax-stage-bg, .35);
 }
 body.rsmax-aula .rsx .rsx-brief__avatar {
     width: 56px;
@@ -1179,7 +1179,7 @@ body.rsmax-aula .rsx a.rsx-btn::after {
     line-height: 26px;
 }
 body.rsmax-aula .rsx a.rsx-btn:hover {
-    background: #3a3330;
+    background: rsmax-tone(#3a3330);
 }
 
 /* =====================================================================
@@ -1228,10 +1228,10 @@ body.rsmax-aula .rsx .rsx-video--maqueta {
     color: var(--on-stage);
     text-align: left;
     border: 0;
-    background: radial-gradient(circle, rgba(45, 212, 191, .35) 1.2px, transparent 1.7px) 0 0 / 14px 14px, var(--stage);
+    background: radial-gradient(circle, rgba(rsmax-tone(#2dd4bf), .35) 1.2px, transparent 1.7px) 0 0 / 14px 14px, var(--stage);
 }
 body.rsmax-aula .rsx .rsx-video--maqueta {
-    outline: 2px dashed rgba(45, 212, 191, .6);
+    outline: 2px dashed rgba(rsmax-tone(#2dd4bf), .6);
     outline-offset: -8px;
     max-height: 300px;
 }
@@ -1445,7 +1445,7 @@ body.rsmax-aula .rsx .rsx-steps li::before {
 /* v5 · Aula luminosa.
    Conserva los enlaces, estados y controles nativos de Moodle. */
 body.rsmax-aula.rsmax-light {
-    background: linear-gradient(120deg, #d9f8ef 0%, #eef6f8 43%, #e9e6fa 100%) fixed !important;
+    background: var(--rsmax-class-bg) fixed !important;
 }
 body.rsmax-aula.rsmax-light #page-wrapper,
 body.rsmax-aula.rsmax-light #page {
@@ -1460,20 +1460,20 @@ body.rsmax-aula.path-course-view:not(.editing) .course-content li.activity:not(.
     display: none !important;
 }
 body.rsmax-aula.path-course-view:not(.editing) .course-content li.activity:not(.modtype_label) .activity-item {
-    background: #fff !important;
-    border: 1px solid #e0e3eb !important;
+    background: var(--rsmax-t-ffffff) !important;
+    border: 1px solid var(--rsmax-t-e0e3eb) !important;
     border-radius: 12px !important;
     padding: .8rem 1rem !important;
     box-shadow: none !important;
     transition: border-color .18s, background-color .18s;
 }
 body.rsmax-aula.path-course-view:not(.editing) .course-content li.activity:not(.modtype_label) .activity-item:hover {
-    background: #f5f4ff !important;
-    border-color: #b7b1e9 !important;
+    background: var(--rsmax-t-f5f4ff) !important;
+    border-color: var(--rsmax-t-b7b1e9) !important;
 }
 body.rsmax-aula.path-course-view:not(.editing) .activity-icon {
     border-radius: 9px !important;
-    background-color: #efedfc !important;
+    background-color: var(--rsmax-t-efedfc) !important;
 }
 body.rsmax-aula.rsmax-light .drawer,
 body.rsmax-aula.rsmax-light #region-main,
@@ -1481,7 +1481,7 @@ body.rsmax-aula.rsmax-light .rsmax-course-hero {
     border-radius: 16px;
 }
 body.rsmax-aula .activity-item:focus-within {
-    outline: 3px solid #6156ba;
+    outline: 3px solid var(--rsmax-t-6156ba);
     outline-offset: 2px;
 }
 
@@ -1493,11 +1493,11 @@ body.rsmax-aula .activity-item:focus-within {
 
 /* v6 · Lectura y entrega: jerarquía clara en páginas y tareas. */
 body.rsmax-aula.rsmax-light .rsx {
-    --paper: #fff;
-    --key: #f4f5f9;
-    --stage: #f5f5fa;
-    --accent-soft: #e0f6ef;
-    --line: #dfe4eb;
+    --paper: var(--rsmax-t-ffffff);
+    --key: var(--rsmax-t-f4f5f9);
+    --stage: var(--rsmax-t-f5f5fa);
+    --accent-soft: var(--rsmax-t-e0f6ef);
+    --line: var(--rsmax-t-dfe4eb);
     --mono: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 body.rsmax-aula.rsmax-light .rsx :is(.rsx-label, .rsx-activity dt, .rsx-hero__kicker) {
@@ -1505,16 +1505,16 @@ body.rsmax-aula.rsmax-light .rsx :is(.rsx-label, .rsx-activity dt, .rsx-hero__ki
     letter-spacing: .025em;
 }
 body.rsmax-aula.path-mod-page .rsx-essentials {
-    background: #e0f6ef;
+    background: var(--rsmax-t-e0f6ef);
     border-radius: 14px;
-    border: 1px solid #c9e9e0;
+    border: 1px solid var(--rsmax-t-c9e9e0);
 }
 body.rsmax-aula.path-mod-page .rsx :is(h2, h3) {
     letter-spacing: -.015em;
 }
 body.rsmax-aula.path-mod-assign .rsx-activity {
-    background: #f3f5fa;
-    border: 1px solid #e0e5ef;
+    background: var(--rsmax-t-f3f5fa);
+    border: 1px solid var(--rsmax-t-e0e5ef);
     border-radius: 14px;
 }
 body.rsmax-aula.path-mod-assign .rsx-consigna h3 {
@@ -1522,21 +1522,21 @@ body.rsmax-aula.path-mod-assign .rsx-consigna h3 {
     font-size: 1.03rem;
     letter-spacing: 0;
     text-transform: none;
-    color: #202b32;
+    color: var(--rsmax-t-202b32);
 }
 body.rsmax-aula.path-mod-assign .rsx-check li::before {
-    border-color: #078d80;
+    border-color: var(--rsmax-t-078d80);
 }
 body.rsmax-aula.path-mod-assign .rsx-code {
-    background: #f0f3f8;
-    border: 1px solid #e0e5ef;
+    background: var(--rsmax-t-f0f3f8);
+    border: 1px solid var(--rsmax-t-e0e5ef);
     border-radius: 12px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 body.rsmax-aula.path-mod-assign .rsmax-maincontent :is(.submissionstatustable, .gradingsummarytable) {
-    background: #fff;
-    border: 1px solid #e0e5ef;
+    background: var(--rsmax-t-ffffff);
+    border: 1px solid var(--rsmax-t-e0e5ef);
     border-radius: 14px;
     padding: 1rem !important;
 }
@@ -1547,7 +1547,7 @@ body.rsmax-aula.path-mod-assign .rsmax-maincontent .btn-primary {
 }
 body.rsmax-aula .rsmax-dock :is(.rsmax-dock-link, .rsmax-dock-next) {
     border-radius: 12px;
-    border-color: #dfe4eb;
+    border-color: var(--rsmax-t-dfe4eb);
 }
 
 @media (max-width: 767px) {
@@ -1576,8 +1576,8 @@ body.rsmax-aula .rsmax-dock :is(.rsmax-dock-link, .rsmax-dock-next) {
         bottom: 0;
         margin: 0 !important;
         padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom)) !important;
-        background: #fff;
-        border-top: 1px solid #dfe5eb;
+        background: var(--rsmax-t-ffffff);
+        border-top: 1px solid var(--rsmax-t-dfe5eb);
         box-shadow: 0 -4px 18px rgba(30, 50, 60, .08);
     }
     body.rsmax-aula.path-mod-assign #region-main:has(.submissionstatustable) .rsmax-maincontent > [role="main"] > .container-fluid:has(input[name="action"][value="editsubmission"]) :is(.singlebutton, form, button) {
@@ -1593,18 +1593,18 @@ body.rsmax-aula .rsmax-dock :is(.rsmax-dock-link, .rsmax-dock-next) {
 /* v8 · Cabecera y pie de aula, sin cambiar la identidad del resto del sitio. */
 body.rsmax-aula.rsmax-light .rsmax-coursehero {
     border-radius: 16px;
-    border-color: #e1e5ee;
-    background: #fff;
+    border-color: var(--rsmax-t-e1e5ee);
+    background: var(--rsmax-t-ffffff);
     box-shadow: 0 8px 28px rgba(37, 54, 77, .05);
 }
 body.rsmax-aula.rsmax-light .rsmax-coursehero-next {
-    background: #dff6ef;
+    background: var(--rsmax-t-dff6ef);
     border-radius: 0 0 16px 16px;
-    color: #143d39;
+    color: var(--rsmax-t-143d39);
 }
 body.rsmax-aula.rsmax-light .rsmax-coursehero-next:hover,
 body.rsmax-aula.rsmax-light .rsmax-coursehero-next:focus-visible {
-    background: #c8efe4;
+    background: var(--rsmax-t-c8efe4);
 }
 /* v13: el pie vuelve al negro del sitio (se retira el pie claro de la v8). */
 
@@ -1613,16 +1613,16 @@ body.rsmax-aula.rsmax-light .rsmax-coursehero-next:focus-visible {
 body.rsmax-aula .rsx .rsx-materials {
     margin: 2.5rem 0 0;
     padding: 1.25rem;
-    border: 1px solid #dfe6e9;
+    border: 1px solid var(--rsmax-t-dfe6e9);
     border-radius: 14px;
-    background: #fff;
+    background: var(--rsmax-t-ffffff);
 }
 body.rsmax-aula .rsx .rsx-materials h2 {
     margin: 0 0 .85rem;
     font-size: 1.05rem;
     line-height: 1.2;
     letter-spacing: normal;
-    color: #233735;
+    color: var(--rsmax-t-233735);
 }
 body.rsmax-aula .rsx .rsx-materials ul {
     display: flex;
@@ -1641,10 +1641,10 @@ body.rsmax-aula .rsx .rsx-materials a:not(.btn):not(.rsx-btn):not(.autolink) {
     height: 100%;
     padding: .8rem 1rem;
     border-radius: 10px;
-    background: #f1f5f8;
+    background: var(--rsmax-t-f1f5f8);
     font-size: 1rem;
     line-height: 1.5;
-    color: #204c48;
+    color: var(--rsmax-t-204c48);
     text-decoration: underline;
     text-decoration-color: currentcolor;
     text-decoration-thickness: auto;
@@ -1653,14 +1653,14 @@ body.rsmax-aula .rsx .rsx-materials a:not(.btn):not(.rsx-btn):not(.autolink) {
 }
 body.rsmax-aula .rsx .rsx-materials a:not(.btn):not(.rsx-btn):not(.autolink):hover,
 body.rsmax-aula .rsx .rsx-materials a:not(.btn):not(.rsx-btn):not(.autolink):focus-visible {
-    background: #dcf3eb;
-    color: #123e3a;
+    background: var(--rsmax-t-dcf3eb);
+    color: var(--rsmax-t-123e3a);
 }
 body.rsmax-aula .rsx .rsx-materials small {
     display: block;
     margin-top: .35rem;
     font-size: .875rem;
-    color: #5c4b33;
+    color: var(--rsmax-t-5c4b33);
     text-decoration: none;
 }
 body.rsmax-aula .course-content li.rsmax-activity-group {
@@ -1668,11 +1668,11 @@ body.rsmax-aula .course-content li.rsmax-activity-group {
     margin: 1.4rem 0 .45rem;
     padding: .65rem .85rem;
     border-radius: 10px;
-    background: #edf7f3;
+    background: var(--rsmax-t-edf7f3);
 }
 body.rsmax-aula .course-content li.rsmax-activity-group h3 {
     margin: 0;
-    color: #224f49;
+    color: var(--rsmax-t-224f49);
     font-size: .95rem;
     font-weight: 700;
 }
@@ -1698,7 +1698,7 @@ body.rsmax-aula .course-content .rsmax-group-toggle[aria-expanded="false"]::afte
     content: '+';
 }
 body.rsmax-aula .course-content .rsmax-group-toggle:focus-visible {
-    outline: 3px solid #078d80;
+    outline: 3px solid var(--rsmax-t-078d80);
     outline-offset: 4px;
     border-radius: 3px;
 }
@@ -1715,17 +1715,17 @@ body.rsmax-aula .rsmax-assistant-suggestions {
 body.rsmax-aula .rsmax-assistant-suggestions button {
     width: 100%;
     padding: .5rem .65rem;
-    border: 1px solid #dce5e7;
+    border: 1px solid var(--rsmax-t-dce5e7);
     border-radius: 9px;
-    background: #fff;
-    color: #28514c;
+    background: var(--rsmax-t-ffffff);
+    color: var(--rsmax-t-28514c);
     font-size: .82rem;
     line-height: 1.25;
 }
 body.rsmax-aula .rsmax-assistant-suggestions button:hover,
 body.rsmax-aula .rsmax-assistant-suggestions button:focus-visible {
-    border-color: #078d80;
-    background: #eaf8f3;
+    border-color: var(--rsmax-t-078d80);
+    background: var(--rsmax-t-eaf8f3);
     outline-offset: 2px;
 }
 
@@ -1774,10 +1774,10 @@ body.rsmax-aula.format-onetopic .rsmax-tab-more summary {
     align-items: center;
     gap: .45rem;
     padding: .43rem .85rem;
-    border: 1px solid #cfdcdd;
+    border: 1px solid var(--rsmax-t-cfdcdd);
     border-radius: 999px;
-    background: #fff;
-    color: #244943;
+    background: var(--rsmax-t-ffffff);
+    color: var(--rsmax-t-244943);
     font-size: .875rem;
     font-weight: 650;
     cursor: pointer;
@@ -1790,11 +1790,11 @@ body.rsmax-aula.format-onetopic .rsmax-tab-more summary::after {
     content: '▾';
 }
 body.rsmax-aula.format-onetopic .rsmax-tab-more.contains-active summary {
-    background: #dff5ec;
-    border-color: #71b9a9;
+    background: var(--rsmax-t-dff5ec);
+    border-color: var(--rsmax-t-71b9a9);
 }
 body.rsmax-aula.format-onetopic .rsmax-tab-more summary:focus-visible {
-    outline: 3px solid #078d80;
+    outline: 3px solid var(--rsmax-t-078d80);
     outline-offset: 3px;
 }
 body.rsmax-aula.format-onetopic .rsmax-overflow-items {
@@ -1811,8 +1811,8 @@ body.rsmax-aula.format-onetopic .rsmax-overflow-items {
     margin: 0;
     list-style: none;
     white-space: normal;
-    background: #fff;
-    border: 1px solid #dce5e7;
+    background: var(--rsmax-t-ffffff);
+    border: 1px solid var(--rsmax-t-dce5e7);
     border-radius: 12px;
     box-shadow: 0 14px 35px rgba(30, 50, 60, .18);
 }
@@ -1824,7 +1824,7 @@ body.rsmax-aula.format-onetopic .rsmax-overflow-items .nav-link {
     padding: .65rem .8rem;
     border: 0;
     border-radius: 8px;
-    color: #263e3b;
+    color: var(--rsmax-t-263e3b);
     font-size: .9rem;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -1832,14 +1832,14 @@ body.rsmax-aula.format-onetopic .rsmax-overflow-items .nav-link {
 }
 body.rsmax-aula.format-onetopic .rsmax-overflow-items .nav-link:hover,
 body.rsmax-aula.format-onetopic .rsmax-overflow-items .nav-link:focus-visible {
-    background: #e7f6ef;
+    background: var(--rsmax-t-e7f6ef);
 }
 body.rsmax-aula.format-onetopic .rsmax-overflow-items .nav-link.disabled {
-    color: #7d8988;
+    color: var(--rsmax-t-7d8988);
 }
 body.rsmax-aula.format-onetopic .rsmax-overflow-items .nav-link.active {
-    background: #dff5ec;
-    color: #174d42;
+    background: var(--rsmax-t-dff5ec);
+    color: var(--rsmax-t-174d42);
     font-weight: 700;
 }
 
@@ -1876,15 +1876,15 @@ body.rsmax-aula .rsmax-aulahero {
     gap: 1.25rem;
     margin: 0 0 1.25rem;
     padding: 1.75rem 2rem 1.6rem;
-    border: 1px solid #e1e7e5;
+    border: 1px solid var(--rsmax-t-e1e7e5);
     border-radius: 16px;
-    background: #fff;
+    background: var(--rsmax-t-ffffff);
     box-shadow: 0 8px 28px rgba(37, 54, 77, .05);
-    color: #1f2a28;
+    color: var(--rsmax-t-1f2a28);
 }
 body.rsmax-aula .rsmax-aulahero-course {
     margin: 0;
-    color: #5f6c69;
+    color: var(--rsmax-t-5f6c69);
     font-size: .85rem;
     font-weight: 600;
 }
@@ -1897,11 +1897,11 @@ body.rsmax-aula .rsmax-aulahero-title {
 }
 body.rsmax-aula .rsmax-aulahero-sub {
     margin: 0;
-    color: #4e5b58;
+    color: var(--rsmax-t-4e5b58);
     font-size: 1rem;
 }
 body.rsmax-aula .rsmax-aulahero-sub strong {
-    color: #1f2a28;
+    color: var(--rsmax-t-1f2a28);
     font-weight: 650;
 }
 body.rsmax-aula a.rsmax-aulahero-next {
@@ -1912,21 +1912,21 @@ body.rsmax-aula a.rsmax-aulahero-next {
     gap: .2rem 1rem;
     padding: 1rem 1.15rem;
     border-radius: 12px;
-    background: #e6f5f1;
-    color: #1f2a28;
+    background: var(--rsmax-t-e6f5f1);
+    color: var(--rsmax-t-1f2a28);
     text-decoration: none;
 }
 body.rsmax-aula a.rsmax-aulahero-next:hover,
 body.rsmax-aula a.rsmax-aulahero-next:focus-visible {
-    background: #d3efe7;
+    background: var(--rsmax-t-d3efe7);
 }
 body.rsmax-aula a.rsmax-aulahero-next:focus-visible {
-    outline: 3px solid #078d80;
+    outline: 3px solid var(--rsmax-t-078d80);
     outline-offset: 3px;
 }
 body.rsmax-aula .rsmax-aulahero-next-label {
     grid-area: label;
-    color: #0d6b60;
+    color: var(--rsmax-t-0d6b60);
     font-size: .82rem;
     font-weight: 650;
 }
@@ -1944,7 +1944,7 @@ body.rsmax-aula .rsmax-aulahero-next-btn {
     gap: .45rem;
     padding: .55rem 1.05rem;
     border-radius: 999px;
-    background: #1f2a28;
+    background: rsmax-tone(#1f2a28);
     color: #fff;
     font-size: .9rem;
     font-weight: 650;
@@ -1958,10 +1958,10 @@ body.rsmax-aula .rsmax-aulahero-map-title {
     margin: 0 0 .6rem;
     font-size: .95rem;
     font-weight: 700;
-    color: #1f2a28;
+    color: var(--rsmax-t-1f2a28);
 }
 body.rsmax-aula .rsmax-aulahero-map-title span {
-    color: #5f6c69;
+    color: var(--rsmax-t-5f6c69);
     font-weight: 600;
     font-size: .85rem;
 }
@@ -1985,24 +1985,24 @@ body.rsmax-aula .rsmax-aulahero-bars > li > :is(a, span) {
     gap: .2rem;
     height: 100%;
     padding: .5rem .3rem .45rem;
-    border: 1px solid #e1e7e5;
+    border: 1px solid var(--rsmax-t-e1e7e5);
     border-radius: 10px;
-    background: #fff;
-    color: #4e5b58;
+    background: var(--rsmax-t-ffffff);
+    color: var(--rsmax-t-4e5b58);
     text-decoration: none;
     transition: border-color .15s, background-color .15s;
 }
 body.rsmax-aula .rsmax-aulahero-num {
     font-size: .78rem;
     font-weight: 700;
-    color: #1f2a28;
+    color: var(--rsmax-t-1f2a28);
     font-variant-numeric: tabular-nums;
 }
 body.rsmax-aula .rsmax-aulahero-state {
     font-size: .8rem;
     font-weight: 600;
     line-height: 1.2;
-    color: #5f6c69;
+    color: var(--rsmax-t-5f6c69);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -2014,47 +2014,47 @@ body.rsmax-aula .rsmax-aulahero-bar {
     margin-top: .15rem;
     overflow: hidden;
     border-radius: 999px;
-    background: #e3ebe8;
+    background: var(--rsmax-t-e3ebe8);
 }
 body.rsmax-aula .rsmax-aulahero-bar::after {
     content: "";
     position: absolute;
     inset: 0 auto 0 0;
     width: var(--p, 0%);
-    background: #0d8a7c;
+    background: var(--rsmax-t-0d8a7c);
     border-radius: inherit;
 }
 body.rsmax-aula .rsmax-aulahero-bars > li.is-complete > :is(a, span) {
-    background: #e6f5f1;
-    border-color: #bfe3da;
+    background: var(--rsmax-t-e6f5f1);
+    border-color: var(--rsmax-t-bfe3da);
 }
 body.rsmax-aula .rsmax-aulahero-bars > li.is-complete .rsmax-aulahero-state {
-    color: #0d6b60;
+    color: var(--rsmax-t-0d6b60);
 }
 body.rsmax-aula .rsmax-aulahero-bars > li.is-complete .rsmax-aulahero-bar::after {
     width: 100%;
 }
 body.rsmax-aula .rsmax-aulahero-bars > li.is-current > :is(a, span) {
-    border-color: #0d8a7c;
-    box-shadow: inset 0 0 0 1px #0d8a7c;
+    border-color: var(--rsmax-t-0d8a7c);
+    box-shadow: inset 0 0 0 1px var(--rsmax-t-0d8a7c);
 }
 body.rsmax-aula .rsmax-aulahero-bars > li.is-current .rsmax-aulahero-num {
-    color: #0d6b60;
+    color: var(--rsmax-t-0d6b60);
 }
 body.rsmax-aula .rsmax-aulahero-bars > li.is-locked > span {
-    background: #f4f6f5;
+    background: var(--rsmax-t-f4f6f5);
     border-style: dashed;
 }
 body.rsmax-aula .rsmax-aulahero-bars > li.is-locked :is(.rsmax-aulahero-num, .rsmax-aulahero-state) {
-    color: #8b9692;
+    color: var(--rsmax-t-8b9692);
 }
 body.rsmax-aula .rsmax-aulahero-bars > li.is-locked .rsmax-aulahero-bar {
     background: transparent;
 }
 /* El módulo que tienes abierto: marco oscuro y una marca debajo. */
 body.rsmax-aula .rsmax-aulahero-bars > li.is-selected > :is(a, span) {
-    border-color: #1f2a28;
-    box-shadow: inset 0 0 0 1px #1f2a28;
+    border-color: var(--rsmax-t-1f2a28);
+    box-shadow: inset 0 0 0 1px var(--rsmax-t-1f2a28);
 }
 body.rsmax-aula .rsmax-aulahero-bars > li.is-selected::after {
     content: "";
@@ -2065,13 +2065,13 @@ body.rsmax-aula .rsmax-aulahero-bars > li.is-selected::after {
     height: .22rem;
     transform: translateX(-50%);
     border-radius: 999px;
-    background: #1f2a28;
+    background: var(--rsmax-t-1f2a28);
 }
 body.rsmax-aula .rsmax-aulahero-bars > li > a:hover {
-    border-color: #1f2a28;
+    border-color: var(--rsmax-t-1f2a28);
 }
 body.rsmax-aula .rsmax-aulahero-bars > li > a:focus-visible {
-    outline: 3px solid #078d80;
+    outline: 3px solid var(--rsmax-t-078d80);
     outline-offset: 2px;
 }
 body.rsmax-aula .rsmax-aulahero-legend {
@@ -2079,7 +2079,7 @@ body.rsmax-aula .rsmax-aulahero-legend {
     flex-wrap: wrap;
     gap: .35rem 1.1rem;
     margin: 1rem 0 0;
-    color: #5f6c69;
+    color: var(--rsmax-t-5f6c69);
     font-size: .78rem;
 }
 body.rsmax-aula .rsmax-aulahero-legend > span {
@@ -2093,20 +2093,20 @@ body.rsmax-aula .rsmax-aulahero-legend > span::before {
     width: .85rem;
     height: .85rem;
     border-radius: 3px;
-    border: 1px solid #cfd8d5;
-    background: #fff;
+    border: 1px solid var(--rsmax-t-cfd8d5);
+    background: var(--rsmax-t-ffffff);
 }
 body.rsmax-aula .rsmax-aulahero-legend > .is-complete::before {
-    background: #e6f5f1;
-    border-color: #bfe3da;
+    background: var(--rsmax-t-e6f5f1);
+    border-color: var(--rsmax-t-bfe3da);
 }
 body.rsmax-aula .rsmax-aulahero-legend > .is-current::before {
-    border: 2px solid #0d8a7c;
+    border: 2px solid var(--rsmax-t-0d8a7c);
 }
 body.rsmax-aula .rsmax-aulahero-legend > .is-locked::before {
-    background: #f4f6f5;
+    background: var(--rsmax-t-f4f6f5);
     border-style: dashed;
-    border-color: #b9c3bf;
+    border-color: var(--rsmax-t-b9c3bf);
 }
 
 @media (max-width: 575px) {
@@ -2148,29 +2148,29 @@ body.rsmax-aula .course-content .activity-item .activityname .instancename .acce
     letter-spacing: 0 !important;
     font-size: .8rem !important;
     font-weight: 600 !important;
-    color: #5f6c69 !important;
+    color: var(--rsmax-t-5f6c69) !important;
 }
 body.rsmax-aula .course-content li.rsmax-k-ev .activityname .instancename .accesshide {
-    color: #0d6b60 !important;
+    color: var(--rsmax-t-0d6b60) !important;
 }
 body.rsmax-aula .course-content li.rsmax-k-hito .activityname .instancename .accesshide {
-    color: #8b6015 !important;
+    color: var(--rsmax-t-8b6015) !important;
 }
 body.rsmax-aula .course-content li.rsmax-k-hito > .activity-item {
-    box-shadow: inset 3px 0 0 #c98a1f;
+    box-shadow: inset 3px 0 0 var(--rsmax-t-c98a1f);
 }
 /* Iconos de Moodle en un solo tono. */
 body.rsmax-aula .course-content .activity-icon.activityiconcontainer {
-    background: #eef2f1 !important;
+    background: var(--rsmax-t-eef2f1) !important;
 }
 body.rsmax-aula .course-content .activity-icon .activityicon {
     filter: brightness(0) opacity(.55) !important;
 }
 /* Estado discreto, no un botón que compite con el nombre. */
 body.rsmax-aula .course-content .activity-completion .btn:not(.btn-subtle-success):not(.btn-success) {
-    border: 1px solid #dfe6e4 !important;
+    border: 1px solid var(--rsmax-t-dfe6e4) !important;
     background: transparent !important;
-    color: #5f6c69 !important;
+    color: var(--rsmax-t-5f6c69) !important;
     font-weight: 500 !important;
 }
 
@@ -2190,14 +2190,14 @@ body.rsmax-aula .rsmax-brief-toggle {
     padding: 0;
     border: 0;
     background: none;
-    color: #0d6b60;
+    color: var(--rsmax-t-0d6b60);
     font-weight: 650;
     font-size: .92rem;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 body.rsmax-aula .rsmax-brief-toggle:focus-visible {
-    outline: 3px solid #078d80;
+    outline: 3px solid var(--rsmax-t-078d80);
     outline-offset: 3px;
     border-radius: 3px;
 }
@@ -2244,16 +2244,16 @@ body.rsmax-aula .rsmax-deliver {
     gap: .6rem 1.5rem;
     margin: 0 0 1.4rem;
     padding: .9rem 1.1rem;
-    border: 1.5px solid #0d8a7c;
+    border: 1.5px solid var(--rsmax-t-0d8a7c);
     border-radius: 12px;
-    background: #fff;
+    background: var(--rsmax-t-ffffff);
     box-shadow: 0 10px 26px -18px rgba(31, 42, 40, .45);
 }
 body.rsmax-aula .rsmax-deliver-title {
     margin: 0;
     font-weight: 750;
     font-size: 1rem;
-    color: #1f2a28;
+    color: var(--rsmax-t-1f2a28);
 }
 body.rsmax-aula .rsmax-deliver dl {
     display: flex;
@@ -2265,7 +2265,7 @@ body.rsmax-aula .rsmax-deliver dl {
 }
 body.rsmax-aula .rsmax-deliver dl > dt {
     margin: 0;
-    color: #5f6c69;
+    color: var(--rsmax-t-5f6c69);
     font-size: .75rem;
     font-weight: 600;
 }
@@ -2276,7 +2276,7 @@ body.rsmax-aula .rsmax-deliver dl > dd {
     margin: 0 .9rem 0 0;
     font-size: .88rem;
     font-weight: 650;
-    color: #1f2a28;
+    color: var(--rsmax-t-1f2a28);
 }
 body.rsmax-aula .rsmax-deliver .rsmax-deliver-go {
     padding: .55rem 1.2rem !important;
@@ -2287,7 +2287,7 @@ body.rsmax-aula .rsmax-deliver-help {
     padding: 0;
     border: 0;
     background: none;
-    color: #0d6b60;
+    color: var(--rsmax-t-0d6b60);
     font-size: .85rem;
     font-weight: 600;
     text-decoration: underline;
@@ -2325,7 +2325,7 @@ body.rsmax-aula ul[data-for="cmlist"] > li.activity.rsmax-next > .activity-item:
 body.rsmax-aula .course-content li.activity:not(.modtype_label) .activity-altcontent,
 body.rsmax-aula .course-content li.activity:not(.modtype_label) .activity-description {
     font-size: .95rem;
-    color: #4e5b58;
+    color: var(--rsmax-t-4e5b58);
 }
 /* v13: todo el texto de los contenidos usa el ancho completo de la tarjeta. */
 body.rsmax-aula .rsx {
@@ -2343,7 +2343,7 @@ body.rsmax-aula .rsx {
         width: 2.6rem;
         height: 2.6rem;
         border-radius: 50% !important;
-        background: #fff !important;
+        background: var(--rsmax-t-ffffff) !important;
         box-shadow: 0 4px 14px rgba(31, 42, 40, .18) !important;
     }
     body.rsmax-aula .drawer-toggles .drawer-left-toggle {
@@ -2372,7 +2372,7 @@ body.rsmax-aula.format-onetopic .tabs-wrapper.rsmax-tabs-enhanced > ul.nav.nav-t
 /* El menú es una lista, no una columna de pastillas. */
 body.rsmax-aula.format-onetopic .rsmax-overflow-items {
     padding: .35rem !important;
-    border: 1px solid #e1e7e5 !important;
+    border: 1px solid var(--rsmax-t-e1e7e5) !important;
     border-radius: 12px !important;
     box-shadow: 0 18px 40px -18px rgba(31, 42, 40, .35) !important;
 }
@@ -2395,7 +2395,7 @@ body.rsmax-aula.format-onetopic .rsmax-overflow-items > li > .nav-link {
     border-radius: 8px !important;
     box-shadow: none !important;
     background: transparent !important;
-    color: #1f2a28 !important;
+    color: var(--rsmax-t-1f2a28) !important;
     font-size: .9rem !important;
     font-weight: 550 !important;
     white-space: normal !important;
@@ -2405,17 +2405,17 @@ body.rsmax-aula.format-onetopic .rsmax-overflow-items > li > .nav-link {
 }
 body.rsmax-aula.format-onetopic .rsmax-overflow-items > li > .nav-link:hover,
 body.rsmax-aula.format-onetopic .rsmax-overflow-items > li > .nav-link:focus-visible {
-    background: #eef6f3 !important;
+    background: var(--rsmax-t-eef6f3) !important;
 }
 body.rsmax-aula.format-onetopic .rsmax-overflow-items > li > .nav-link.active {
-    background: #e6f5f1 !important;
-    color: #0d6b60 !important;
+    background: var(--rsmax-t-e6f5f1) !important;
+    color: var(--rsmax-t-0d6b60) !important;
     font-weight: 700 !important;
-    box-shadow: inset 3px 0 0 #0d8a7c !important;
+    box-shadow: inset 3px 0 0 var(--rsmax-t-0d8a7c) !important;
 }
 body.rsmax-aula.format-onetopic .rsmax-overflow-items > li.disabled > .nav-link,
 body.rsmax-aula.format-onetopic .rsmax-overflow-items > li.dimmed > .nav-link {
-    color: #7d8a86 !important;
+    color: var(--rsmax-t-7d8a86) !important;
 }
 body.rsmax-aula.format-onetopic .rsmax-overflow-items > li.disabled > .nav-link::after,
 body.rsmax-aula.format-onetopic .rsmax-overflow-items > li.dimmed > .nav-link::after {
@@ -2424,10 +2424,10 @@ body.rsmax-aula.format-onetopic .rsmax-overflow-items > li.dimmed > .nav-link::a
     font-family: "Font Awesome 6 Free";
     font-weight: 900;
     font-size: .75rem;
-    color: #9aa5a1;
+    color: var(--rsmax-t-9aa5a1);
 }
 body.rsmax-aula.format-onetopic .rsmax-overflow-items > li + li {
-    border-top: 1px solid #f0f3f2 !important;
+    border-top: 1px solid var(--rsmax-t-f0f3f2) !important;
 }
 /* Móvil: la fila de pestañas no se monta sobre la tarjeta del módulo. */
 @media (max-width: 767px) {
@@ -2446,9 +2446,9 @@ body.rsmax-aula .rsmax-aulahero.rsmax-aulahero--banner {
     border-color: transparent;
     color: #fff;
     background:
-        linear-gradient(100deg, rgba(36, 43, 39, .76) 26%, rgba(43, 38, 36, 0)),
+        linear-gradient(100deg, rgba(36, 43, 39, .76) 26%, rgba($rsmax-stage-bg, 0)),
         var(--rsmax-banner) center / cover no-repeat,
-        #2b2624;
+        $rsmax-stage-bg;
     box-shadow: 0 18px 40px -22px rgba(31, 42, 40, .6);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-course {
@@ -2473,11 +2473,11 @@ body.rsmax-aula .rsmax-aulahero--banner a.rsmax-aulahero-next:focus-visible {
     background: rgba(255, 255, 255, .17);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-next-label {
-    color: #7fe6d6;
+    color: rsmax-tone(#7fe6d6);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-next-btn {
-    background: #2dd4bf;
-    color: #10302c;
+    background: rsmax-tone(#2dd4bf);
+    color: rsmax-tone(#10302c);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-map-title {
     color: #fff;
@@ -2496,21 +2496,21 @@ body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-bar {
     background: rgba(255, 255, 255, .16);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-bar::after {
-    background: #2dd4bf;
+    background: rsmax-tone(#2dd4bf);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-bars > li.is-complete > :is(a, span) {
-    background: rgba(45, 212, 191, .18);
-    border-color: rgba(45, 212, 191, .45);
+    background: rgba(rsmax-tone(#2dd4bf), .18);
+    border-color: rgba(rsmax-tone(#2dd4bf), .45);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-bars > li.is-complete .rsmax-aulahero-state {
-    color: #7fe6d6;
+    color: rsmax-tone(#7fe6d6);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-bars > li.is-current > :is(a, span) {
-    border-color: #2dd4bf;
-    box-shadow: inset 0 0 0 1px #2dd4bf;
+    border-color: rsmax-tone(#2dd4bf);
+    box-shadow: inset 0 0 0 1px rsmax-tone(#2dd4bf);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-bars > li.is-current .rsmax-aulahero-num {
-    color: #7fe6d6;
+    color: rsmax-tone(#7fe6d6);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-bars > li.is-locked > span {
     background: rgba(255, 255, 255, .03);
@@ -2536,11 +2536,11 @@ body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-legend > span::before {
     border-color: rgba(255, 255, 255, .3);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-legend > .is-complete::before {
-    background: rgba(45, 212, 191, .18);
-    border-color: rgba(45, 212, 191, .45);
+    background: rgba(rsmax-tone(#2dd4bf), .18);
+    border-color: rgba(rsmax-tone(#2dd4bf), .45);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-legend > .is-current::before {
-    border: 2px solid #2dd4bf;
+    border: 2px solid rsmax-tone(#2dd4bf);
 }
 body.rsmax-aula .rsmax-aulahero--banner .rsmax-aulahero-legend > .is-locked::before {
     background: transparent;
@@ -2554,9 +2554,9 @@ body.rsmax-aula.rsmax-light .rsmax-stage.rsmax-hasbanner {
     border-radius: 16px;
     color: #fff;
     background:
-        linear-gradient(100deg, rgba(43, 38, 36, .94) 30%, rgba(43, 38, 36, .6)),
+        linear-gradient(100deg, rgba($rsmax-stage-bg, .94) 30%, rgba($rsmax-stage-bg, .6)),
         var(--rsmax-banner) center / cover no-repeat,
-        #2b2624 !important;
+        $rsmax-stage-bg !important;
     box-shadow: 0 18px 40px -22px rgba(31, 42, 40, .6);
 }
 body.rsmax-aula.rsmax-light .rsmax-stage.rsmax-hasbanner :is(h1, h2, .page-header-headings, .breadcrumb-item, .breadcrumb-item a, .breadcrumb-item::before) {
@@ -2579,7 +2579,7 @@ body.rsmax-aula.rsmax-light .rsmax-stage.rsmax-hasbanner a:not(.btn) {
 }
 body.rsmax-aula.rsmax-light .rsmax-stage.rsmax-hasbanner a:not(.btn):hover,
 body.rsmax-aula.rsmax-light .rsmax-stage.rsmax-hasbanner a:not(.btn):focus-visible {
-    color: #7fe6d6 !important;
+    color: rsmax-tone(#7fe6d6) !important;
 }
 body.rsmax-aula.rsmax-light .rsmax-stage.rsmax-hasbanner .text-muted {
     color: rgba(255, 255, 255, .7) !important;
@@ -2632,7 +2632,7 @@ body.rsmax-aula .rsx > .rsx-video--maqueta:has(+ .rsx-brief)::before {
     height: 3.4rem;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: rgba(45, 212, 191, .92) url([[pix:theme|aula-play]]) 56% 50% / 1.5rem no-repeat;
+    background: rgba(rsmax-tone(#2dd4bf), .92) url([[pix:theme|aula-play]]) 56% 50% / 1.5rem no-repeat;
     box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .5);
 }
 body.rsmax-aula .rsx > .rsx-video--maqueta:has(+ .rsx-brief) strong {
@@ -2646,9 +2646,9 @@ body.rsmax-aula .rsx > .rsx-video--maqueta:has(+ .rsx-brief) small {
 body.rsmax-aula .rsx details.rsx-sobre {
     margin: 1rem 0 0;
     max-width: none;
-    border: 1px solid #bfe3da !important;
+    border: 1px solid var(--rsmax-t-bfe3da) !important;
     border-radius: 14px;
-    background: #f1faf7;
+    background: var(--rsmax-t-f1faf7);
     overflow: hidden;
 }
 body.rsmax-aula .rsx details.rsx-sobre > summary {
@@ -2660,7 +2660,7 @@ body.rsmax-aula .rsx details.rsx-sobre > summary {
     padding: .9rem 9.5rem .9rem 4.4rem;
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1f2a28;
+    color: var(--rsmax-t-1f2a28);
     background: url([[pix:theme|aula-target]]) 1.25rem 50% / 2.2rem no-repeat;
 }
 /* v17: los textos salen de la presentación del módulo (data-summary, data-open, data-close); el contenido
@@ -2668,7 +2668,7 @@ body.rsmax-aula .rsx details.rsx-sobre > summary {
 body.rsmax-aula .rsx details.rsx-sobre > summary::before {
     content: attr(data-summary);
     order: 2;
-    color: #4e5b58;
+    color: var(--rsmax-t-4e5b58);
     font-size: .9rem;
     font-weight: 500;
 }
@@ -2685,7 +2685,7 @@ body.rsmax-aula .rsx details.rsx-sobre > summary::after {
     height: auto;
     padding: .5rem 1rem;
     border-radius: 999px;
-    background: #1f2a28;
+    background: rsmax-tone(#1f2a28);
     color: #fff;
     font: 650 .88rem/1.2 Inter, sans-serif;
 }
@@ -2694,25 +2694,25 @@ body.rsmax-aula .rsx details.rsx-sobre > summary:not([data-open])::after {
 }
 body.rsmax-aula .rsx details.rsx-sobre[open] > summary::after {
     content: attr(data-close);
-    background: #fff;
-    color: #1f2a28;
-    box-shadow: inset 0 0 0 1px #cfd8d5;
+    background: var(--rsmax-t-ffffff);
+    color: var(--rsmax-t-1f2a28);
+    box-shadow: inset 0 0 0 1px var(--rsmax-t-cfd8d5);
 }
 body.rsmax-aula .rsx details.rsx-sobre[open] > summary:not([data-close])::after {
     content: "Cerrar";
 }
 body.rsmax-aula .rsx details.rsx-sobre > summary:hover {
-    background-color: #e6f5f1;
+    background-color: var(--rsmax-t-e6f5f1);
 }
 body.rsmax-aula .rsx details.rsx-sobre > summary:focus-visible {
-    outline: 3px solid #078d80;
+    outline: 3px solid var(--rsmax-t-078d80);
     outline-offset: -3px;
 }
 body.rsmax-aula .rsx details.rsx-sobre[open] {
-    background: #fff;
+    background: var(--rsmax-t-ffffff);
 }
 body.rsmax-aula .rsx details.rsx-sobre[open] > summary {
-    border-bottom: 1px solid #dfe7e4;
+    border-bottom: 1px solid var(--rsmax-t-dfe7e4);
 }
 body.rsmax-aula .rsx details.rsx-sobre > :not(summary) {
     padding-left: 1.4rem;
@@ -2766,10 +2766,10 @@ body.rsmax-aula .rsx.rsmax-pres .rsmax-pres-media img {
 }
 body.rsmax-aula .rsx.rsmax-pres .rsmax-pres-media video {
     object-fit: contain;
-    background: #10302c;
+    background: rsmax-tone(#10302c);
 }
 body.rsmax-aula .rsx.rsmax-pres .rsmax-pres-media--image {
-    background: #eef2f1;
+    background: var(--rsmax-t-eef2f1);
 }
 body.rsmax-aula .rsx.rsmax-pres .rsmax-pres-media--link {
     aspect-ratio: auto;
@@ -2777,11 +2777,11 @@ body.rsmax-aula .rsx.rsmax-pres .rsmax-pres-media--link {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #e6f5f1;
+    background: var(--rsmax-t-e6f5f1);
 }
 body.rsmax-aula .rsx.rsmax-pres .rsmax-pres-media--link a {
     font-weight: 650;
-    color: #0d6b60;
+    color: var(--rsmax-t-0d6b60);
 }
 body.rsmax-aula .rsx.rsmax-pres .rsmax-pres-text {
     color: var(--ink, #1f2a28);
@@ -2804,7 +2804,7 @@ body.rsmax-aula .rsx.rsmax-pres details.rsmax-pres-transcript > summary {
     display: inline;
     cursor: pointer;
     list-style: none;
-    color: #0d6b60;
+    color: var(--rsmax-t-0d6b60);
     font-weight: 650;
     font-size: .92rem;
     text-decoration: underline;
@@ -2840,7 +2840,7 @@ body.rsmax-aula .rsx.rsmax-pres > .rsx-video--maqueta::before {
     height: 3.4rem;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: rgba(45, 212, 191, .92) url([[pix:theme|aula-play]]) 56% 50% / 1.5rem no-repeat;
+    background: rgba(rsmax-tone(#2dd4bf), .92) url([[pix:theme|aula-play]]) 56% 50% / 1.5rem no-repeat;
 }
 /* Edición: el botón para añadir o editar la presentación, arriba del módulo. */
 body.rsmax-aula .course-content .rsmax-pres-edit {

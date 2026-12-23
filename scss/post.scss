@@ -34,10 +34,11 @@ $rsmax-content-width: 1320px !default;
 
 @function rsmax-readable($colour, $surface: #ece7e0, $ratio: 4.5) {
     $result: $colour;
-    @for $step from 1 through 30 {
-        @if contrast-ratio($surface, $result) < $ratio {
-            $result: if(lightness($surface) > 50%, darken($result, 2%), lighten($result, 2%));
-        }
+    $steps: 30;
+    // It stops at the first shade that reads: measuring the contrast is the slow part of the stylesheet.
+    @while $steps > 0 and contrast-ratio($surface, $result) < $ratio {
+        $result: if(lightness($surface) > 50%, darken($result, 2%), lighten($result, 2%));
+        $steps: $steps - 1;
     }
     @return $result;
 }
@@ -128,6 +129,19 @@ $rsmax-button-colour: if($rsmax-button-text == dark, $rsmax-ink, $rsmax-button-a
     --bs-btn-border-color: #{rsmax-readable($rsmax-button-surface)};
     --bs-btn-hover-color: #{$rsmax-button-colour};
     --bs-btn-active-color: #{$rsmax-button-colour};
+
+    // Boost writes the text of the focused button in white, whatever the colour of the button.
+    &:focus,
+    &:focus-visible {
+        color: #{$rsmax-button-colour};
+    }
+}
+
+// «Add a block», «Add section»: Boost writes them in the brand colour on a tint of it.
+.btn-add-content:hover,
+.btn-add-content:focus {
+    color: var(--rsmax-primary-text);
+    background-color: var(--rsmax-primary-soft);
 }
 
 // A slide without a picture is a field of the brand colour: its text is whatever reads on it.
@@ -140,10 +154,26 @@ $rsmax-button-colour: if($rsmax-button-text == dark, $rsmax-ink, $rsmax-button-a
 .page-item.active .page-link,
 .page-link.active,
 .list-group-item.active,
-.nav-pills .nav-link.active,
 .badge.bg-primary,
 .text-bg-primary {
     color: $rsmax-on-primary !important; /* stylelint-disable-line declaration-no-important */
+}
+
+// The chosen pill. The text goes with the fill through the same variables Bootstrap uses: a part of
+// Moodle that fills its pills with another colour also says which text goes on it.
+.nav-pills {
+    --bs-nav-pills-link-active-bg: #{$primary};
+    --bs-nav-pills-link-active-color: #{$rsmax-on-primary};
+}
+
+// The sign of a warning is an icon on the page: Moodle's orange is too light for it.
+.icon.text-warning {
+    color: var(--rsmax-partial-text) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+// What a search or a filter found.
+.highlight {
+    color: var(--bs-heading-color, inherit);
 }
 
 .text-primary {
@@ -167,11 +197,27 @@ $rsmax-button-colour: if($rsmax-button-text == dark, $rsmax-ink, $rsmax-button-a
 .rsmax-navbar-dark,
 .rsmax-navbar-brand {
     border-bottom-color: transparent;
+}
 
-    .primary-navigation .nav-link.active {
-        color: $white;
-        background: rgba($white, .14);
-    }
+// On a colour, the open page is a tint of the text of the menu: white on a dark one, dark on a light one.
+.rsmax-navbar[data-bs-theme="dark"] .primary-navigation .nav-link.active {
+    color: $white;
+    background: rgba($white, .14);
+}
+
+// A light menu on a dark page keeps the light sheets for what opens from it.
+.rsmax-navbar[data-bs-theme="light"] {
+    --rsmax-paper: #{$rsmax-surface};
+    --rsmax-sheet: #{mix($white, $rsmax-surface, 72%)};
+    --rsmax-key: #{mix($rsmax-surface, $rsmax-ink, 95%)};
+    --rsmax-line: #{rgba($rsmax-ink, .12)};
+    --bs-body-bg: #{mix($white, $rsmax-surface, 72%)};
+    --bs-body-color: #{$body-color};
+}
+
+.rsmax-navbar[data-bs-theme="light"] .primary-navigation .nav-link.active {
+    color: $rsmax-ink;
+    background: rgba($rsmax-ink, .1);
 }
 
 .rsmax-navbar-dark {
@@ -180,14 +226,41 @@ $rsmax-button-colour: if($rsmax-button-text == dark, $rsmax-ink, $rsmax-button-a
 
 // A logo made for a light page disappears on these menus: it is drawn as a white shape.
 @if $rsmax-logo-white {
-    .navbar.rsmax-navbar-dark .navbar-brand .logo,
-    .navbar.rsmax-navbar-brand .navbar-brand .logo {
+    .navbar.rsmax-navbar[data-bs-theme="dark"] .navbar-brand .logo {
         filter: brightness(0) invert(1);
     }
 }
 
 .rsmax-navbar-brand {
     background: $primary !important; /* stylelint-disable-line declaration-no-important */
+}
+
+// A colour of its own for the menu, over any of its styles. The layout already gives the menu the
+// light or the dark set of texts, whichever reads on it (theme_rsmax\local\contrast).
+@if $rsmax-navbar-bg != null {
+    .navbar.rsmax-navbar {
+        border-bottom-color: transparent;
+        background: $rsmax-navbar-bg !important; /* stylelint-disable-line declaration-no-important */
+    }
+}
+
+@if $rsmax-navbar-text != null {
+    .navbar.rsmax-navbar {
+        --bs-navbar-color: #{$rsmax-navbar-text};
+        --bs-navbar-hover-color: #{$rsmax-navbar-text};
+        --bs-navbar-active-color: #{$rsmax-navbar-text};
+        --bs-navbar-brand-color: #{$rsmax-navbar-text};
+
+        > .container-fluid > .navbar-brand,
+        > .container-fluid > .primary-navigation .nav-link,
+        > .container-fluid > .primary-navigation .mds-nav-pill,
+        #usernavigation > .nav-link,
+        #usernavigation > .popover-region > .nav-link,
+        #usernavigation .usermenu > .dropdown > .dropdown-toggle,
+        #usernavigation .editmode-switch-form label {
+            color: $rsmax-navbar-text;
+        }
+    }
 }
 
 .rsmax-navbar-cta {
@@ -242,8 +315,7 @@ $rsmax-button-colour: if($rsmax-button-text == dark, $rsmax-ink, $rsmax-button-a
     }
 }
 
-.rsmax-navbar-dark .rsmax-search-form .form-control,
-.rsmax-navbar-brand .rsmax-search-form .form-control {
+.rsmax-navbar[data-bs-theme="dark"] .rsmax-search-form .form-control {
     border-color: rgba($white, .3);
     color: $white;
     background: rgba($white, .12);
@@ -258,6 +330,24 @@ $rsmax-button-colour: if($rsmax-button-text == dark, $rsmax-ink, $rsmax-button-a
 
     .icon {
         margin: 0;
+    }
+}
+
+// On a small laptop the box gives its room to the menus: with a button and the languages, «Log in» fell off the bar.
+@include media-breakpoint-between(lg, xl) {
+    .rsmax-search-form,
+    .rsmax-search-form:focus-within {
+        width: 9.5rem;
+    }
+}
+
+// On a tablet the name of the language is cut before it pushes «Log in» out.
+@include media-breakpoint-between(md, lg) {
+    .rsmax-navbar .langmenu .dropdown-toggle {
+        max-width: 9rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
 
@@ -281,6 +371,33 @@ $rsmax-button-colour: if($rsmax-button-text == dark, $rsmax-ink, $rsmax-button-a
 
     .rsmax-search-icon {
         left: 1.5rem;
+    }
+}
+
+// Login. The title of the panel over the picture is the colour of its text, not the one of a title on
+// a page; and the panel covers enough of the picture for the text to be read over a light one.
+.login-layout-left-content {
+    $panel: if($rsmax-login-panel != null, $rsmax-login-panel, darken($primary, 25%));
+
+    color: rsmax-on($panel);
+    background-color: rgba($panel, .86);
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .h2 {
+        color: inherit;
+    }
+}
+
+.login-container .login-identityprovider-btn {
+    color: var(--bs-body-color);
+
+    &:hover,
+    &:focus,
+    &:active {
+        color: var(--bs-heading-color, $rsmax-ink);
     }
 }
 
@@ -1155,6 +1272,7 @@ body.pagelayout-frontpage {
 
     .btn-primary {
         border-color: var(--pluginia-accent, #{$primary});
+        color: var(--pluginia-on-accent, #{$rsmax-button-colour});
         background-color: var(--pluginia-accent, #{$primary});
     }
 
@@ -1164,7 +1282,7 @@ body.pagelayout-frontpage {
 
         &:hover,
         &:focus {
-            color: $white;
+            color: var(--pluginia-on-accent, #{$rsmax-on-primary});
             background-color: var(--pluginia-accent, #{$primary});
         }
     }
@@ -1376,7 +1494,9 @@ body.pagelayout-frontpage {
 
 .pluginia-scheme-brand,
 .pluginia-scheme-dark {
-    .pluginia-block-actions .btn-outline-primary {
+    .pluginia-block-actions .btn-outline-primary,
+    .pluginia-cta-buttons .btn-outline-primary,
+    .pluginia-hero-buttons .btn-outline-primary {
         border-color: rgba($white, .7);
         color: $white;
 
@@ -1528,6 +1648,9 @@ $rsmax-partial: #c98a1f !default;
 $rsmax-sheet: mix($white, $rsmax-paper, 72%);
 $rsmax-key: mix($rsmax-paper, $rsmax-stage-bg, 95%);
 $rsmax-measure: 46rem !default;
+// The chosen option of menus, tabs and lists, and the text that reads on it.
+$rsmax-chosen: if($rsmax-selected != null, $rsmax-selected, $rsmax-stage-bg);
+$rsmax-on-chosen: rsmax-on($rsmax-chosen);
 
 :root {
     --rsmax-good: #{$rsmax-good};
@@ -3634,7 +3757,7 @@ body .que {
         h3,
         h2 {
             margin: 0;
-            color: $primary;
+            color: var(--rsmax-primary-text);
             font-size: 2.5rem;
             font-weight: 800;
             line-height: 1;
@@ -4485,9 +4608,18 @@ body.pagelayout-course {
             }
 
             &.active {
-                border-color: $rsmax-stage-bg;
-                color: $white;
-                background: $rsmax-stage-bg;
+                border-color: $rsmax-chosen;
+                color: $rsmax-on-chosen;
+                background: $rsmax-chosen;
+
+                // The name of a hidden section is grey: on the filled tab it takes the text of the tab.
+                .dimmed {
+                    color: inherit;
+                }
+            }
+
+            .dimmed {
+                color: var(--bs-secondary-color);
             }
         }
     }
@@ -5034,6 +5166,7 @@ body:not(.editing) .course-content {
 // whether this page is done, and, largest of all, where to go next.
 // ---------------------------------------------------------------------------------------------
 $rsmax-dock-height: 4.75rem;
+$rsmax-dock-fill: if($rsmax-dock-bg != null, $rsmax-dock-bg, lighten($rsmax-stage-bg, 3%));
 
 body.hasstickyfooter:has(.rsmax-dock) {
     --sticky-footer-total-height: #{$rsmax-dock-height};
@@ -5068,7 +5201,7 @@ body.hasstickyfooter:has(.rsmax-dock) {
     border: 1px solid rgba($white, .16);
     border-radius: 1.5rem;
     color: $white;
-    background: rgba(lighten($rsmax-stage-bg, 3%), .96);
+    background: rgba($rsmax-dock-fill, .96);
     box-shadow: 0 20px 44px -18px rgba($rsmax-stage-bg, .7), 0 2px 8px rgba($rsmax-stage-bg, .2);
     backdrop-filter: blur(10px);
 }
@@ -6968,8 +7101,8 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
 .dropdown-menu {
     --bs-dropdown-bg: #{$rsmax-sheet};
     --bs-dropdown-link-hover-bg: #{$rsmax-key};
-    --bs-dropdown-link-active-bg: #{$rsmax-stage-bg};
-    --bs-dropdown-link-active-color: #{$white};
+    --bs-dropdown-link-active-bg: #{$rsmax-chosen};
+    --bs-dropdown-link-active-color: #{$rsmax-on-chosen};
     --bs-dropdown-divider-bg: #{rgba($rsmax-stage-bg, .1)};
 
     min-width: 13rem;
@@ -6991,12 +7124,27 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
             background: var(--rsmax-key);
         }
 
+        // «Delete» and the like: Boost writes them in white over a red row, and here the row is light.
+        &.text-danger {
+            &:hover,
+            &:focus,
+            &:active {
+                color: var(--rsmax-bad-text) !important; /* stylelint-disable-line declaration-no-important */
+                background: var(--rsmax-bad-soft) !important; /* stylelint-disable-line declaration-no-important */
+
+                .menu-action-text,
+                .icon {
+                    color: inherit;
+                }
+            }
+        }
+
         &.active,
         &:active,
         &[aria-selected="true"],
         &[aria-current="true"] {
-            color: $white;
-            background: $rsmax-stage-bg;
+            color: $rsmax-on-chosen;
+            background: $rsmax-chosen;
 
             .icon {
                 color: inherit;
@@ -7050,13 +7198,39 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
     }
 
     a.dropdown-item[href*="logout.php"] {
-        color: darken($rsmax-bad, 6%);
+        color: var(--rsmax-bad-text);
         font-weight: 600;
 
         &:hover,
         &:focus {
-            color: darken($rsmax-bad, 12%);
+            color: var(--rsmax-bad-text);
             background: var(--rsmax-bad-soft);
+        }
+    }
+}
+
+// «You are currently using guest access (Log in)»: two short lines beside the menu, and only the link
+// where they do not fit. The sentence is still there for who listens to the page.
+.usermenu > .login {
+    display: block;
+    align-self: center;
+    max-width: 15rem;
+    font-size: .8125rem;
+    line-height: 1.3;
+    white-space: normal;
+
+    a {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+}
+
+@include media-breakpoint-down(xxl) {
+    .usermenu > .login {
+        font-size: 0;
+
+        a {
+            font-size: .9375rem;
         }
     }
 }
@@ -7089,7 +7263,7 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
 
     // Moodle paints the open page with a variable, and a visited link from a longer selector
     // than a plain rule can beat: the variable is set, and the visited link is named the same way.
-    --mds-bg-nav-pill-selected: #{$rsmax-stage-bg};
+    --mds-bg-nav-pill-selected: #{$rsmax-chosen};
 
     // The server marks the open page with "active" (the tabs of the administration), the browser
     // with "mds-nav-pill--selected": both are the same pill.
@@ -7101,8 +7275,8 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
     .navigation.secondarynav-tabbar .mds-nav-pill.active:hover,
     .navigation.secondarynav-tabbar .mds-nav-pill.active:focus,
     .navigation.secondarynav-tabbar .mds-nav-pill.active:visited {
-        color: $white;
-        background-color: $rsmax-stage-bg;
+        color: $rsmax-on-chosen;
+        background-color: $rsmax-chosen;
         font-weight: 600;
     }
 
@@ -7139,6 +7313,18 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
     &[aria-expanded="true"] {
         border-color: $rsmax-stage-bg;
     }
+}
+
+// The categories of the window that adds an activity: Boost fills the chosen one with the colour of
+// the text of the page. Here it is the same chosen option as in every other menu.
+.modchoosercontainer .modchoosernav {
+    --bs-nav-pills-link-active-bg: #{$rsmax-chosen};
+    --bs-nav-pills-link-active-color: #{$rsmax-on-chosen};
+}
+
+[data-bs-theme="dark"] .modchoosercontainer .modchoosernav {
+    --bs-nav-pills-link-active-bg: #{$white};
+    --bs-nav-pills-link-active-color: #{$rsmax-stage-bg};
 }
 
 // Notifications and messages.
@@ -7245,12 +7431,12 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
             background: var(--rsmax-key) !important; /* stylelint-disable-line declaration-no-important */
         }
 
-        // Its own dark fill, whatever the brand colour: the text is always white.
+        // Its own fill, whatever the brand colour, with the text that reads on it.
         &.active,
         &.active:hover,
         &.active:focus {
-            color: $white !important; /* stylelint-disable-line declaration-no-important */
-            background: $rsmax-stage-bg !important; /* stylelint-disable-line declaration-no-important */
+            color: $rsmax-on-chosen !important; /* stylelint-disable-line declaration-no-important */
+            background: $rsmax-chosen !important; /* stylelint-disable-line declaration-no-important */
         }
 
         &.ps-5 {
@@ -7261,10 +7447,53 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
 }
 
 [data-bs-theme="dark"] {
+    // «Dark» is a name of a tone here, not of a text: inside a dark menu it would not be seen.
+    .dropdown-menu .text-dark {
+        color: inherit !important; /* stylelint-disable-line declaration-no-important */
+    }
+
+    // The chosen group mode, or the kind of completion: Boost fills it with a pale blue in both modes.
+    .bg-primary-light {
+        background-color: rgba($white, .12);
+    }
+
+    // Buttons that are only an icon: the arrows of a book and of the grades, the ones that open the side panels.
+    .btn-icon:not(.btn-primary),
+    .btn-icon:not(.btn-primary):hover,
+    .btn-icon:not(.btn-primary):focus,
+    .toggle-category .icon,
+    .navitem .btn-link:focus .icon,
+    .navitem .btn-link:hover .icon,
+    .drawer-toggles .drawer-toggler .btn {
+        color: rgba($white, .86) !important; /* stylelint-disable-line declaration-no-important */
+    }
+
+    .navitem .btn-link:hover,
+    .navitem .btn-link:focus {
+        background-color: rgba($white, .12) !important; /* stylelint-disable-line declaration-no-important */
+    }
+
+    // «Manage courses» is white with the text of the brand in both modes.
+    .block_myoverview .whitebutton .btn-secondary {
+        background: transparent;
+    }
+
+    // Boost lays the tabs on a light grey tray in both modes.
+    .nav-tabs:not(.more-nav) {
+        background-color: transparent;
+    }
+
+    // A course format that paints its own tabs does it for a light page.
+    &.pagelayout-course .course-content .nav-tabs .nav-link:not(.active),
+    .pagelayout-course .course-content .nav-tabs .nav-link:not(.active) {
+        background: transparent !important; /* stylelint-disable-line declaration-no-important */
+    }
+
     .dropdown-menu .dropdown-item {
         &.active,
         &:active,
-        &[aria-selected="true"] {
+        &[aria-selected="true"],
+        &[aria-current="true"] {
             color: $rsmax-stage-bg;
             background: $white;
         }
@@ -7338,6 +7567,12 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
 }
 
 .pluginia-carousel-controls .btn-icon {
+    &:hover,
+    &:focus,
+    &:active {
+        color: var(--rsmax-primary-text);
+    }
+
     &[data-action="next"] {
         border-color: $primary;
         color: $rsmax-on-primary;
@@ -7812,7 +8047,7 @@ body.pagelayout-incourse:not(.rsmax-hasstage):not(.rsmax-hasenrol) {
         background:
             radial-gradient(42rem 20rem at 100% 0%, rgba($primary, .4), transparent 65%),
             radial-gradient(30rem 16rem at 0% 120%, rgba($primary, .18), transparent 60%),
-            $rsmax-ink;
+            if($rsmax-header-bg != null, $rsmax-header-bg, $rsmax-ink);
         isolation: isolate;
 
         h1,
@@ -8460,16 +8695,23 @@ table.flexible,
 // tables. The values of the learning pages above stay; here what was written for light surfaces
 // gets its dark counterpart.
 // ---------------------------------------------------------------------------------------------
-$rsmax-dark-band-1: darken($rsmax-stage-bg, 5%);
-$rsmax-dark-band-2: lighten($rsmax-stage-bg, 1%);
-$rsmax-dark-card: lighten($rsmax-stage-bg, 6%);
+// The dark surface of the site may be a green or an orange half way to white: the sheets of dark mode keep its
+// hue, and are always dark.
+$rsmax-dark-base: $rsmax-stage-bg;
+
+@if lightness($rsmax-dark-base) > 18% {
+    $rsmax-dark-base: hsl(hue($rsmax-stage-bg), if(saturation($rsmax-stage-bg) > 35%, 35%, saturation($rsmax-stage-bg)), 16%);
+}
+$rsmax-dark-band-1: darken($rsmax-dark-base, 5%);
+$rsmax-dark-band-2: lighten($rsmax-dark-base, 1%);
+$rsmax-dark-card: lighten($rsmax-dark-base, 6%);
 
 [data-bs-theme="dark"] {
-    --bs-body-bg: #{lighten($rsmax-stage-bg, 2%)};
-    $rsmax-dark-body: lighten($rsmax-stage-bg, 2%);
+    --bs-body-bg: #{lighten($rsmax-dark-base, 2%)};
+    $rsmax-dark-body: lighten($rsmax-dark-base, 2%);
     --bs-body-bg-rgb: #{red($rsmax-dark-body)}, #{green($rsmax-dark-body)}, #{blue($rsmax-dark-body)};
-    --bs-tertiary-bg: #{lighten($rsmax-stage-bg, 6%)};
-    --bs-secondary-bg: #{lighten($rsmax-stage-bg, 9%)};
+    --bs-tertiary-bg: #{lighten($rsmax-dark-base, 6%)};
+    --bs-secondary-bg: #{lighten($rsmax-dark-base, 9%)};
     --bs-border-color: #{rgba($white, .14)};
 
     // A logo made for a light header would vanish: it keeps a light plate behind it.
@@ -8688,8 +8930,8 @@ $rsmax-dark-card: lighten($rsmax-stage-bg, 6%);
         background: $rsmax-dark-card;
     }
 
-    .dropdown-menu .dropdown-item:hover,
-    .dropdown-menu .dropdown-item:focus {
+    .dropdown-menu .dropdown-item:not(.active, :active, [aria-selected="true"], [aria-current="true"]):hover,
+    .dropdown-menu .dropdown-item:not(.active, :active, [aria-selected="true"], [aria-current="true"]):focus {
         background: rgba($white, .08);
     }
 
@@ -9201,6 +9443,14 @@ body .block-aicourserecommender .aicr-mic:not(.aicr-recording) {
 $rsmax-light-line: rgba($rsmax-stage-bg, .1);
 $rsmax-light-muted: rsmax-readable(mix($rsmax-stage-bg, $rsmax-sheet, 62%), $rsmax-sheet);
 
+:root {
+    --rsmax-light-muted: #{$rsmax-light-muted};
+}
+
+[data-bs-theme="dark"] {
+    --rsmax-light-muted: #{rgba($white, .7)};
+}
+
 body.rsmax-light {
     // Headers of sections and activities.
     .rsmax-stage,
@@ -9220,7 +9470,7 @@ body.rsmax-light {
 
             .breadcrumb-item,
             .breadcrumb-item::before {
-                color: $rsmax-light-muted;
+                color: var(--rsmax-light-muted);
             }
 
             .breadcrumb-item a {
@@ -9282,7 +9532,7 @@ body.rsmax-light {
     .rsmax-stage-course,
     .rsmax-stage-where a,
     .rsmax-stage-side a {
-        color: $rsmax-light-muted;
+        color: var(--rsmax-light-muted);
 
         &:hover,
         &:focus {
@@ -9291,7 +9541,7 @@ body.rsmax-light {
     }
 
     .rsmax-stage-kind {
-        color: $rsmax-light-muted;
+        color: var(--rsmax-light-muted);
         background: rgba($rsmax-stage-bg, .06);
         letter-spacing: .06em;
     }
@@ -9309,7 +9559,7 @@ body.rsmax-light {
     }
 
     .rsmax-stage-sectionprogress {
-        color: $rsmax-light-muted;
+        color: var(--rsmax-light-muted);
 
         .rsmax-stage-progressbar {
             background: rgba($rsmax-stage-bg, .1);
@@ -9332,7 +9582,7 @@ body.rsmax-light {
     }
 
     .rsmax-coursehero-category {
-        color: $rsmax-light-muted;
+        color: var(--rsmax-light-muted);
         background: rgba($rsmax-stage-bg, .06);
     }
 
@@ -9343,7 +9593,7 @@ body.rsmax-light {
 
     .rsmax-coursehero-teachers,
     .rsmax-coursehero-count {
-        color: $rsmax-light-muted;
+        color: var(--rsmax-light-muted);
     }
 
     .rsmax-ring::before {
@@ -9375,16 +9625,20 @@ body.rsmax-light {
         .courseindex .courseindex-item.pageitem,
         .courseindex .courseindex-item.pageitem:hover,
         .courseindex .courseindex-item.pageitem:focus {
-            color: $rsmax-stage-bg;
+            color: var(--bs-heading-color);
             background: var(--rsmax-accent-soft);
 
             a,
             .courseindex-link,
             .courseindex-chevron,
             .completioninfo {
-                color: $rsmax-stage-bg;
+                color: var(--bs-heading-color);
             }
         }
+    }
+
+    [data-bs-theme="dark"] & .drawer.drawer-left:not(.drawer-primary) {
+        @include rsmax-index-panel(lighten($rsmax-dark-base, 4%), $white, lighten($rsmax-good, 14%), true);
     }
 
     .drawer.drawer-right {
@@ -9394,7 +9648,7 @@ body.rsmax-light {
 
     .drawer-toggles .drawer-toggler .btn {
         border: 1px solid $rsmax-light-line;
-        color: $rsmax-stage-bg;
+        color: var(--bs-heading-color);
         background-color: var(--rsmax-sheet);
 
         .icon {

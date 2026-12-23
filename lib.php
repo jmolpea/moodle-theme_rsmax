@@ -48,6 +48,17 @@ const THEME_RSMAX_COLOURS = [
     'surfacecolor' => ['page' => 'brand', 'variable' => 'rsmax-surface', 'default' => '#f6f1ea'],
     'linkcolor' => ['page' => 'brand', 'variable' => 'link-color', 'default' => ''],
     'buttoncolor' => ['page' => 'brand', 'variable' => 'rsmax-button', 'default' => ''],
+    'selectedcolor' => ['page' => 'brand', 'variable' => 'rsmax-selected', 'default' => ''],
+    'headingcolor' => ['page' => 'brand', 'variable' => 'headings-color', 'default' => ''],
+    'textcolor' => ['page' => 'brand', 'variable' => 'body-color', 'default' => ''],
+    'linecolor' => ['page' => 'brand', 'variable' => 'card-border-color', 'default' => ''],
+    'successcolor' => ['page' => 'messages', 'variable' => 'success', 'default' => ''],
+    'infocolor' => ['page' => 'messages', 'variable' => 'info', 'default' => ''],
+    'warningcolor' => ['page' => 'messages', 'variable' => 'warning', 'default' => ''],
+    'dangercolor' => ['page' => 'messages', 'variable' => 'danger', 'default' => ''],
+    'navbarbgcolor' => ['page' => 'header', 'variable' => 'rsmax-navbar-bg', 'default' => ''],
+    'navbartextcolor' => ['page' => 'header', 'variable' => 'rsmax-navbar-text', 'default' => ''],
+    'pageheadercolor' => ['page' => 'header', 'variable' => 'rsmax-header-bg', 'default' => ''],
     'bandcolor1' => ['page' => 'home', 'variable' => 'rsmax-band-1', 'default' => '#ffffff'],
     'bandcolor2' => ['page' => 'home', 'variable' => 'rsmax-band-2', 'default' => '#f6f1ea'],
     'cardcolor' => ['page' => 'home', 'variable' => 'rsmax-card', 'default' => '#ffffff'],
@@ -56,9 +67,14 @@ const THEME_RSMAX_COLOURS = [
     'stagecolor' => ['page' => 'courses', 'variable' => 'rsmax-stage-bg', 'default' => ''],
     'papercolor' => ['page' => 'courses', 'variable' => 'rsmax-paper', 'default' => ''],
     'indexcolor' => ['page' => 'courses', 'variable' => 'rsmax-index-bg', 'default' => ''],
+    'dockcolor' => ['page' => 'courses', 'variable' => 'rsmax-dock-bg', 'default' => ''],
+    'classcolor' => ['page' => 'classroom', 'variable' => 'rsmax-class', 'default' => ''],
+    'classstartcolor' => ['page' => 'classroom', 'variable' => 'rsmax-class-start', 'default' => ''],
+    'classendcolor' => ['page' => 'classroom', 'variable' => 'rsmax-class-end', 'default' => ''],
     'goodcolor' => ['page' => 'courses', 'variable' => 'rsmax-good', 'default' => '#4f8a63'],
     'partialcolor' => ['page' => 'courses', 'variable' => 'rsmax-partial', 'default' => '#c98a1f'],
     'badcolor' => ['page' => 'courses', 'variable' => 'rsmax-bad', 'default' => '#c4573f'],
+    'loginpanelcolor' => ['page' => 'login', 'variable' => 'rsmax-login-panel', 'default' => ''],
     'footerbgcolor' => ['page' => 'footer', 'variable' => 'rsmax-footer-bg', 'default' => ''],
     'footertextcolor' => ['page' => 'footer', 'variable' => 'rsmax-footer-text', 'default' => ''],
 ];
@@ -151,11 +167,15 @@ const THEME_RSMAX_PALETTES = [
 
 /**
  * What a palette may write, with the value each setting takes when the palette does not name it.
- * The second band of the landing pages is not here: it follows the background of the palette.
+ * The second band of the landing pages is not here: it follows the background of the palette. Nor are
+ * the colours of the messages and of the results, which mean something: a palette does not touch them.
  */
 const THEME_RSMAX_PALETTE_DEFAULTS = [
     'linkcolor' => '', 'buttoncolor' => '', 'stagecolor' => '', 'papercolor' => '', 'indexcolor' => '',
     'herocolor' => '', 'heroglowcolor' => '', 'footerbgcolor' => '', 'footertextcolor' => '',
+    'selectedcolor' => '', 'headingcolor' => '', 'textcolor' => '', 'linecolor' => '',
+    'navbarbgcolor' => '', 'navbartextcolor' => '', 'pageheadercolor' => '', 'dockcolor' => '',
+    'classcolor' => '', 'classstartcolor' => '', 'classendcolor' => '', 'loginpanelcolor' => '',
     'bandcolor1' => '#ffffff', 'cardcolor' => '#ffffff', 'navbarstyle' => 'light', 'footerstyle' => 'dark',
 ];
 
@@ -275,8 +295,14 @@ function theme_rsmax_get_extra_scss($theme) {
     }
     $url = $theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage');
     if (!empty($url)) {
-        $scss .= 'body.pagelayout-login #page { background-image: url("' . $url . '"); background-size: cover;'
-            . " background-position: center; }\n";
+        // Moodle 5.3 shows the picture in a panel beside the form, with a label that says the one it
+        // brings was made with AI: the picture of the site goes in that panel, without the label.
+        $scss .= 'body.pagelayout-login #page .login-layout-left { background-image: url("' . $url . '");'
+            . " background-size: cover; background-position: center; }\n"
+            . "body.pagelayout-login #page .login-layout-left::after { content: none; }\n";
+    }
+    if (isset($theme->settings->loginpanel) && empty($theme->settings->loginpanel)) {
+        $scss .= "body.pagelayout-login .login-layout-left-content { display: none; }\n";
     }
     if (!empty($theme->settings->scss)) {
         $scss .= $theme->settings->scss . "\n";

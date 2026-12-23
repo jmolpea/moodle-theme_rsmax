@@ -454,9 +454,17 @@ if ($ondashboard && isloggedin() && !isguestuser() && !$PAGE->user_is_editing())
 $navbarstyle = in_array($settings->navbarstyle ?? '', ['dark', 'brand']) ? $settings->navbarstyle : 'light';
 $navbarbuttontext = format_string($settings->navbarbuttontext ?? '', true, ['context' => $systemcontext]);
 $navbarbuttonurl = \theme_rsmax\local\clean::link($settings->navbarbuttonurl ?? '');
+// The texts of the menu are the light or the dark ones, whichever reads on its colour. A plain light menu
+// says nothing, so it follows the colour mode of the page.
+$navbarcoloured = $navbarstyle != 'light' || \theme_rsmax\local\contrast::colour($settings, 'navbarbgcolor', '') !== '';
+$navbarisdark = $navbarcoloured && \theme_rsmax\local\contrast::wants_white(
+    \theme_rsmax\local\contrast::navbar_background($settings),
+    \theme_rsmax\local\contrast::colour($settings, 'inkcolor', THEME_RSMAX_COLOURS['inkcolor']['default'])
+);
 $navbar = [
     'style' => $navbarstyle,
-    'isdark' => $navbarstyle != 'light',
+    'isdark' => $navbarisdark,
+    'islight' => $navbarcoloured && !$navbarisdark,
     // A button that invites to sign up has nothing to say to somebody who is already in.
     'button' => $navbarbuttontext !== '' && $navbarbuttonurl !== ''
             && (($settings->navbarbuttonaudience ?? 'visitors') == 'everyone' || !isloggedin() || isguestuser())

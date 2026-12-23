@@ -32,7 +32,7 @@
             "homeurl": "/my/"
         },
         "sitename": "Moodle Site",
-        "navbar": {"style": "light", "isdark": false, "button": {"text": "Sign up", "url": "#"} },
+        "navbar": {"style": "light", "isdark": false, "islight": false, "button": {"text": "Sign up", "url": "#"} },
         "mobileprimarynav": [
             {
                 "text": "Dashboard",
@@ -42,7 +42,7 @@
         ]
     }
 }}
-<nav class="navbar fixed-top bg-body navbar-expand rsmax-navbar rsmax-navbar-{{navbar.style}}"{{#navbar.isdark}} data-bs-theme="dark"{{/navbar.isdark}} aria-label="{{#str}}sitemenubar, admin{{/str}}">
+<nav class="navbar fixed-top bg-body navbar-expand rsmax-navbar rsmax-navbar-{{navbar.style}}"{{#navbar.isdark}} data-bs-theme="dark"{{/navbar.isdark}}{{#navbar.islight}} data-bs-theme="light"{{/navbar.islight}} aria-label="{{#str}}sitemenubar, admin{{/str}}">
     <div class="container-fluid">
         <button class="navbar-toggler aabtn d-block d-md-none px-1 my-1 border-0" data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-primary">
             <span class="navbar-toggler-icon"></span>

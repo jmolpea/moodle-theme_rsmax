@@ -3,6 +3,93 @@
 //
 // The same three stylelint rules are off here as in aula.scss, for the same reasons.
 /* stylelint-disable csstree/validator, declaration-no-important, max-line-length */
+
+// The classroom was drawn in the turquoise of the theme, tint by tint. rsmax-tone() takes one of those
+// tints and gives the same one, just as light and as quiet, in the colour of the site: the accent, or
+// the one chosen for the classroom. With the turquoise itself every tint is exactly the original.
+$rsmax-class-original: #2dd4bf;
+$rsmax-class-colour: if($rsmax-class != null, $rsmax-class, $rsmax-accent);
+
+@function rsmax-tone($tint) {
+    @if $rsmax-class-colour == $rsmax-class-original {
+        @return $tint;
+    }
+    @if $tint == $rsmax-class-original {
+        @return $rsmax-class-colour;
+    }
+    // A greyish colour gives greyish tints.
+    $strength: if(saturation($rsmax-class-colour) < 66%, saturation($rsmax-class-colour) / 66%, 1);
+    $result: hsl(hue($rsmax-class-colour), saturation($tint) * $strength, lightness($tint));
+    // The tints that are read as text keep the contrast they had on white.
+    @if lightness($tint) < 42% {
+        @return rsmax-readable($result, #eef2f1, 4.6);
+    }
+    @return $result;
+}
+
+// The background of the pages of a course, from one corner to the other.
+$rsmax-class-from: if($rsmax-class-start != null, $rsmax-class-start, rsmax-tone(#d9f8ef));
+$rsmax-class-to: if($rsmax-class-end != null, $rsmax-class-end, rsmax-tone(#e9e6fa));
+$rsmax-class-middle: rsmax-tone(#eef6f8);
+
+@if $rsmax-class-start != null or $rsmax-class-end != null {
+    $rsmax-class-middle: mix($rsmax-class-from, $rsmax-class-to, 50%);
+}
+
+// The same tint in dark mode. What was a sheet, a soft fill or a border is a step of the dark sheets; what was
+// dark text is light text; and what was the colour of the classroom is a light shade of it.
+$rsmax-dark-sheet: lighten($rsmax-dark-base, 4%);
+$rsmax-dark-fill: mix(rsmax-tone(#0d8a7c), $rsmax-dark-sheet, 16%);
+
+@function rsmax-dark-tone($tint) {
+    $light: lightness($tint);
+    @if $light == 100% {
+        @return $rsmax-dark-sheet;
+    }
+    @if $light > 84% {
+        @return lighten($rsmax-dark-fill, (100% - $light) * .7);
+    }
+    @if $light > 42% {
+        @return mix($white, $rsmax-dark-sheet, if($light < 50%, 74%, 64%));
+    }
+    @if saturation($tint) < 40% {
+        @return mix($white, $rsmax-dark-sheet, if($light < 30%, 92%, 76%));
+    }
+    @return rsmax-readable(lighten(rsmax-tone($tint), 34%), lighten($rsmax-dark-fill, 8%), 4.6);
+}
+
+$rsmax-tints: (
+    "078d80": #078d80, "0d6b60": #0d6b60, "0d7466": #0d7466, "0d8a7c": #0d8a7c, "123e3a": #123e3a, "143d39": #143d39,
+    "174d42": #174d42, "1f2a28": #1f2a28, "1f4a45": #1f4a45, "202b32": #202b32, "204c48": #204c48, "224f49": #224f49,
+    "233735": #233735, "244943": #244943, "263e3b": #263e3b, "28514c": #28514c, "33403d": #33403d, "4e5b58": #4e5b58,
+    "5b514c": #5b514c, "5c4b33": #5c4b33, "5f6c69": #5f6c69, "6156ba": #6156ba, "71b9a9": #71b9a9, "756a63": #756a63,
+    "7d8988": #7d8988, "7d8a86": #7d8a86, "8b6015": #8b6015, "8b9692": #8b9692, "9aa5a1": #9aa5a1, "b7b1e9": #b7b1e9,
+    "b9c3bf": #b9c3bf, "bfe3da": #bfe3da, "c8efe4": #c8efe4, "c98a1f": #c98a1f, "c9e9e0": #c9e9e0, "cfd8d5": #cfd8d5,
+    "cfdcd9": #cfdcd9, "cfdcdd": #cfdcdd, "d3e3de": #d3e3de, "d3efe7": #d3efe7, "dce5e7": #dce5e7, "dcf3eb": #dcf3eb,
+    "dfe4eb": #dfe4eb, "dfe5eb": #dfe5eb, "dfe6e4": #dfe6e4, "dfe6e9": #dfe6e9, "dfe7e4": #dfe7e4, "dff5ec": #dff5ec,
+    "dff6ef": #dff6ef, "e0e3eb": #e0e3eb, "e0e5ef": #e0e5ef, "e0f6ef": #e0f6ef, "e1e5ee": #e1e5ee, "e1e7e5": #e1e7e5,
+    "e3e8e6": #e3e8e6, "e3ebe8": #e3ebe8, "e6f5f1": #e6f5f1, "e7f6ef": #e7f6ef, "eaf8f3": #eaf8f3, "edf1ef": #edf1ef,
+    "edf7f3": #edf7f3, "eef2f1": #eef2f1, "eef6f3": #eef6f3, "efedfc": #efedfc, "f0f3f2": #f0f3f2, "f0f3f8": #f0f3f8,
+    "f0f8f5": #f0f8f5, "f1efeb": #f1efeb, "f1f5f8": #f1f5f8, "f1faf7": #f1faf7, "f3f5fa": #f3f5fa, "f4f5f9": #f4f5f9,
+    "f4f6f5": #f4f6f5, "f5f4ff": #f5f4ff, "f5f5fa": #f5f5fa, "f9fbfa": #f9fbfa, "ffffff": #fff,
+);
+
+:root {
+    @each $name, $tint in $rsmax-tints {
+        --rsmax-t-#{$name}: #{rsmax-tone($tint)};
+    }
+    --rsmax-t-ink: #{$rsmax-stage-bg};
+    --rsmax-class-bg: linear-gradient(120deg, #{$rsmax-class-from} 0%, #{$rsmax-class-middle} 43%, #{$rsmax-class-to} 100%);
+}
+
+[data-bs-theme="dark"] {
+    @each $name, $tint in $rsmax-tints {
+        --rsmax-t-#{$name}: #{rsmax-dark-tone($tint)};
+    }
+    --rsmax-t-ink: #{rgba($white, .92)};
+    --rsmax-class-bg: linear-gradient(120deg, #{mix(rsmax-tone(#0d8a7c), $rsmax-dark-sheet, 14%)} 0%, #{darken($rsmax-dark-base, 5%)} 100%);
+}
+
 /* =====================================================================
    Aula RSMAX · capa de sitio
    Se aplica en todas las páginas del sitio, también en el intento de
@@ -11,7 +98,7 @@
 
 /* 1 · Fondo de las aulas claras (el degradado de la v5). */
 body.rsmax-light {
-    background: linear-gradient(120deg, #d9f8ef 0%, #eef6f8 43%, #e9e6fa 100%) fixed !important;
+    background: var(--rsmax-class-bg) fixed !important;
 }
 body.rsmax-light #page-wrapper,
 body.rsmax-light #page {
@@ -29,15 +116,15 @@ body.rsmax-light #page {
         padding-right: $rsmax-tab-room;
     }
     .drawer-toggles .drawer-toggler .btn {
-        background: #fff;
-        border: 1px solid #e1e7e5;
+        background: var(--rsmax-t-ffffff);
+        border: 1px solid var(--rsmax-t-e1e7e5);
         border-radius: 12px;
         box-shadow: 0 6px 18px -10px rgba(31, 42, 40, .35);
     }
     .drawer-toggles .drawer-toggler .btn:hover,
     .drawer-toggles .drawer-toggler .btn:focus-visible {
-        background: #e6f5f1;
-        border-color: #0d8a7c;
+        background: var(--rsmax-t-e6f5f1);
+        border-color: var(--rsmax-t-0d8a7c);
     }
 }
 
@@ -47,24 +134,28 @@ body.rsmax-light #page {
 table:not(.generaltable):not(.flexible):not(.admintable):not(.calendartable):not(.minicalendar):not(.quizreviewsummary):not(.table-reboot) {
     width: 100%;
     margin: 1.25rem 0 1.75rem;
-    border: 1px solid #dfe7e4 !important;
+    border: 1px solid var(--rsmax-t-dfe7e4) !important;
     border-radius: 12px !important;
     border-collapse: separate !important;
     border-spacing: 0;
     overflow: hidden;
-    background: #fff !important;
+    background: var(--rsmax-t-ffffff) !important;
     font-size: .95rem;
     line-height: 1.5;
 }
 :is(.no-overflow, .text_to_html, .rsx, .box.generalbox, .activity-description, .summarytext, .posting, .entry, .book_content)
 table:not(.generaltable):not(.flexible):not(.admintable):not(.calendartable):not(.minicalendar):not(.quizreviewsummary):not(.table-reboot) {
+    // A row or a cell the author gave a colour keeps it, with the text the author chose for it.
+    & > :is(thead, tbody, tfoot) > tr:not([style*="background"], [bgcolor]) > th:not([style*="background"], [bgcolor]),
+    & > tr:not([style*="background"], [bgcolor]) > th:not([style*="background"], [bgcolor]) {
+        background: var(--rsmax-t-eef6f3) !important;
+        color: var(--rsmax-t-1f4a45) !important;
+    }
     & > :is(thead, tbody, tfoot) > tr > th,
     & > tr > th {
         padding: .75rem 1rem !important;
         border: 0 !important;
-        border-bottom: 1px solid #d3e3de !important;
-        background: #eef6f3 !important;
-        color: #1f4a45 !important;
+        border-bottom: 1px solid var(--rsmax-t-d3e3de) !important;
         font-size: .8rem !important;
         font-weight: 700 !important;
         font-family: inherit !important;
@@ -78,28 +169,33 @@ table:not(.generaltable):not(.flexible):not(.admintable):not(.calendartable):not
     & > tr > td {
         padding: .75rem 1rem !important;
         border: 0 !important;
-        border-top: 1px solid #edf1ef !important;
-        color: #33403d;
+        border-top: 1px solid var(--rsmax-t-edf1ef) !important;
         vertical-align: top;
+    }
+    & > :is(thead, tbody, tfoot) > tr:not([style*="background"], [bgcolor]) > td:not([style*="background"], [bgcolor]),
+    & > tr:not([style*="background"], [bgcolor]) > td:not([style*="background"], [bgcolor]) {
+        color: var(--rsmax-t-33403d);
         background: transparent !important;
     }
     & > tbody > tr:first-child > td {
         border-top: 0 !important;
     }
-    & > tbody > tr:nth-child(even) > td {
-        background: #f9fbfa !important;
+    & > tbody > tr:nth-child(even):not([style*="background"], [bgcolor]) > td:not([style*="background"], [bgcolor]) {
+        background: var(--rsmax-t-f9fbfa) !important;
     }
-    & > tbody > tr:hover > td {
-        background: #f0f8f5 !important;
+    & > tbody > tr:hover:not([style*="background"], [bgcolor]) > td:not([style*="background"], [bgcolor]) {
+        background: var(--rsmax-t-f0f8f5) !important;
     }
     & > tbody > tr > td:first-child {
-        color: #1f2a28;
         font-weight: 600;
+    }
+    & > tbody > tr:not([style*="background"], [bgcolor]) > td:first-child:not([style*="background"], [bgcolor]) {
+        color: var(--rsmax-t-1f2a28);
     }
     caption {
         caption-side: top;
         padding: 0 0 .5rem;
-        color: #5f6c69;
+        color: var(--rsmax-t-5f6c69);
         font-size: .85rem;
         font-weight: 600;
     }
@@ -117,48 +213,48 @@ table:not(.generaltable):not(.flexible):not(.admintable):not(.calendartable):not
 /* 4 · Botones secundarios: blancos con borde, no grises de Bootstrap. */
 .btn-secondary,
 .btn.btn-secondary {
-    border: 1px solid #cfdcd9;
-    background: #fff;
-    color: #1f2a28;
+    border: 1px solid var(--rsmax-t-cfdcd9);
+    background: var(--rsmax-t-ffffff);
+    color: var(--rsmax-t-1f2a28);
     font-weight: 600;
     &:hover,
     &:focus-visible {
-        border-color: #0d8a7c;
-        background: #e6f5f1;
-        color: #123e3a;
+        border-color: var(--rsmax-t-0d8a7c);
+        background: var(--rsmax-t-e6f5f1);
+        color: var(--rsmax-t-123e3a);
     }
     &:active,
     &.active {
-        background: #d3efe7;
-        color: #123e3a;
+        background: var(--rsmax-t-d3efe7);
+        color: var(--rsmax-t-123e3a);
     }
     &:disabled,
     &.disabled {
-        border-color: #e3e8e6;
-        background: #f4f6f5;
-        color: #8b9692;
+        border-color: var(--rsmax-t-e3e8e6);
+        background: var(--rsmax-t-f4f6f5);
+        color: var(--rsmax-t-8b9692);
     }
 }
 
 /* 5 · Cuestionario: navegación de preguntas y tarjetas con el mismo lenguaje. */
 .path-mod-quiz #mod_quiz_navblock .qnbutton {
     border-radius: 8px;
-    border-color: #cfdcd9;
-    background: #fff;
+    border-color: var(--rsmax-t-cfdcd9);
+    background: var(--rsmax-t-ffffff);
     .thispageholder {
         border-radius: 8px;
     }
     &.thispage {
-        border-color: #0d8a7c;
-        box-shadow: 0 0 0 1px #0d8a7c;
+        border-color: var(--rsmax-t-0d8a7c);
+        box-shadow: 0 0 0 1px var(--rsmax-t-0d8a7c);
     }
     &.answersaved,
     &.complete {
-        background: #e6f5f1;
+        background: var(--rsmax-t-e6f5f1);
     }
 }
 .path-mod-quiz #mod_quiz_navblock .endtestlink {
-    color: #0d6b60;
+    color: var(--rsmax-t-0d6b60);
     font-weight: 650;
 }
 
@@ -225,11 +321,11 @@ body.rsmax-light .course-content li.rsmax-activity-group {
     margin: 1.4rem 0 .45rem;
     padding: .65rem .85rem;
     border-radius: 10px;
-    background: #edf7f3;
+    background: var(--rsmax-t-edf7f3);
 }
 body.rsmax-light .course-content li.rsmax-activity-group h3 {
     margin: 0;
-    color: #224f49;
+    color: var(--rsmax-t-224f49);
     font-size: .95rem;
     font-weight: 700;
 }
@@ -255,7 +351,7 @@ body.rsmax-light .course-content .rsmax-group-toggle[aria-expanded="false"]::aft
     content: '+';
 }
 body.rsmax-light .course-content .rsmax-group-toggle:focus-visible {
-    outline: 3px solid #078d80;
+    outline: 3px solid var(--rsmax-t-078d80);
     outline-offset: 4px;
     border-radius: 3px;
 }
@@ -265,16 +361,16 @@ body.rsmax-light .course-content li.activity.rsmax-group-collapsed {
 /* Modo de edición: el área es una franja con su etiqueta, para verla al arrastrar. */
 body.editing .course-content li.activity.modtype_label:has(.rsmax-area) {
     margin-top: 1.4rem;
-    border: 1px solid #bfe3da !important;
-    border-left: 4px solid #0d8a7c !important;
+    border: 1px solid var(--rsmax-t-bfe3da) !important;
+    border-left: 4px solid var(--rsmax-t-0d8a7c) !important;
     border-radius: 10px;
-    background: #edf7f3 !important;
+    background: var(--rsmax-t-edf7f3) !important;
 }
 body.editing .course-content .rsmax-area {
     display: flex;
     align-items: center;
     gap: .6rem;
-    color: #224f49;
+    color: var(--rsmax-t-224f49);
     font-size: 1rem;
     font-weight: 700;
 }
@@ -282,7 +378,7 @@ body.editing .course-content .rsmax-area::before {
     content: "Área";
     padding: .1rem .5rem;
     border-radius: 999px;
-    background: #0d8a7c;
+    background: rsmax-tone(#0d8a7c);
     color: #fff;
     font-size: .7rem;
     font-weight: 700;
@@ -295,17 +391,17 @@ body.editing .course-content .rsmax-area::before {
     gap: .45rem;
     margin: .75rem 0 .25rem;
     padding: .45rem .9rem;
-    border: 1px dashed #0d8a7c;
+    border: 1px dashed var(--rsmax-t-0d8a7c);
     border-radius: 999px;
-    color: #0d6b60;
+    color: var(--rsmax-t-0d6b60);
     font-size: .9rem;
     font-weight: 650;
     text-decoration: none;
 }
 .course-content .rsmax-area-add:hover,
 .course-content .rsmax-area-add:focus-visible {
-    background: #e6f5f1;
-    color: #0d6b60;
+    background: var(--rsmax-t-e6f5f1);
+    color: var(--rsmax-t-0d6b60);
     text-decoration: none;
 }
 /* En el índice del curso, el área es un subtítulo del grupo, no un elemento que abrir. */
@@ -316,7 +412,7 @@ body.editing .course-content .rsmax-area::before {
     pointer-events: none;
     .courseindex-link,
     a {
-        color: #0d6b60 !important;
+        color: var(--rsmax-t-0d6b60) !important;
         font-size: .72rem;
         font-weight: 700;
         letter-spacing: .06em;

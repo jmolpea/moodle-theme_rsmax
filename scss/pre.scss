@@ -25,6 +25,19 @@ $rsmax-footer-text: null !default;
 $rsmax-index-bg: null !default;
 // Boost's is 285px: section names rarely fit in it.
 $drawer-left-width: 320px !default;
+// Left as null, each of these follows the colours above it: the settings only fill the ones a site
+// wants to tell apart. The menu, its text and the header of the general pages; the chosen option of
+// menus, tabs and lists; the bar between activities; and the panel of the login page.
+$rsmax-navbar-bg: null !default;
+$rsmax-navbar-text: null !default;
+$rsmax-header-bg: null !default;
+$rsmax-selected: null !default;
+$rsmax-dock-bg: null !default;
+$rsmax-login-panel: null !default;
+// The classroom: the colour its tints are made of (the accent) and the two ends of its background.
+$rsmax-class: null !default;
+$rsmax-class-start: null !default;
+$rsmax-class-end: null !default;
 $rsmax-logo-height: 36px !default;
 // On a dark or brand coloured menu the logo is drawn in white, unless the settings say otherwise.
 $rsmax-logo-white: true !default;
