@@ -1,5 +1,11 @@
 # Changes
 
+## 1.5.1 (2026-12-28)
+
+- Text on the brand colour can be read when that colour is light. With the default colour, white text read at 2.8:1. The theme already chose the text of its own buttons, badges and pills; it now does the same for what Moodle and Bootstrap fill with the brand colour on their own: the open tab on narrow screens, the suggested option of a search field, the tick of checkboxes, radio buttons and switches, today in the calendar, the label of a progress bar, the conversation and the notification under the pointer, the options of a submenu of «More», the notice shown when a file is dragged over a course, and badges and panels in the brand colour. With a deep brand colour nothing changes.
+- Dark mode: the grey outline button kept the dark border of light mode and could hardly be seen; its border now follows its text. The outline of Moodle's new buttons, checkboxes and page numbers, and of the search field of the menu, is lighter too. Light mode is unchanged.
+- No setting is added or changed, and the colours chosen on a site stay as they are.
+
 ## 1.5.0 (2026-12-23)
 
 - Every text of the theme was measured against its background, and the ones that were hard to read are fixed: the chosen option in «Add an activity or resource», the title of the login page, «Delete» in the menus, tables with a dark row or cell, warning icons, carousel arrows, «Add section», focused outline buttons and hidden tabs.

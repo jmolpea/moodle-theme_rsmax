@@ -155,8 +155,52 @@ $rsmax-button-colour: if($rsmax-button-text == dark, $rsmax-ink, $rsmax-button-a
 .page-link.active,
 .list-group-item.active,
 .badge.bg-primary,
-.text-bg-primary {
+.text-bg-primary,
+.bg-primary.text-white,
+.bg-primary.text-light {
     color: $rsmax-on-primary !important; /* stylelint-disable-line declaration-no-important */
+}
+
+// What Moodle paints in the brand colour with white text of its own: the badge under the name it had in
+// Bootstrap 4, which plugins written for Moodle 4.5 still use; today in the calendar; the figure inside a
+// bar of progress; a conversation and a notification under the pointer; the option under the pointer in a
+// menu inside the «More» menu; and the notice shown while a file is dragged over a course.
+.badge-primary,
+.progress-bar:not([class*="bg-"]),
+.maincalendar .calendarmonth td.today .day-number-circle,
+.message-app .list-group .list-group-item:hover,
+.content-item-container:hover,
+.content-item-container.unread:hover,
+.content-item-container:hover .content-item-footer .timestamp,
+.moremenu .dropdownmoremenu > .dropdown-menu .dropdown-menu .dropdown-item:hover,
+.moremenu .dropdownmoremenu > .dropdown-menu .dropdown-menu .dropdown-item:focus,
+.dropdownmoremenu > .dropdown-menu .dropdown-submenu > .dropdown-menu .dropdown-item:hover,
+.dropdownmoremenu > .dropdown-menu .dropdown-submenu > .dropdown-menu .dropdown-item:focus,
+.overlay-preview .overlay-preview-content {
+    color: $rsmax-on-primary;
+}
+
+// Under the pointer that badge, when it is a link, is a darker shade of the brand colour.
+a.badge-primary:hover,
+a.badge-primary:focus {
+    color: rsmax-on(darken($primary, 10%));
+}
+
+// A panel filled with the brand colour says nothing about its text, which would be the text of the page:
+// light in dark mode. A link inside it follows that text and is told apart by its line.
+.bg-primary:not([class*="bg-opacity"]) {
+    color: $rsmax-on-primary;
+
+    a:not(.btn) {
+        color: inherit;
+        text-decoration: underline;
+    }
+
+    // A text asked for in white, with no fill of its own, is still a text on the brand colour.
+    .text-white:not(.btn):not([class*="bg-"]),
+    .text-light:not(.btn):not([class*="bg-"]) {
+        color: inherit !important; /* stylelint-disable-line declaration-no-important */
+    }
 }
 
 // The chosen pill. The text goes with the fill through the same variables Bootstrap uses: a part of
@@ -7151,6 +7195,16 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
             }
         }
 
+        // A row that carries its link inside: Boost writes that link in the text that goes on the brand
+        // colour, whatever fills the row. The link follows its row.
+        &.active a,
+        &:active a,
+        &:hover a,
+        &:focus a,
+        &:focus-within a {
+            color: inherit;
+        }
+
         .icon {
             width: 1.1rem;
             margin-right: .55rem;
@@ -7365,6 +7419,13 @@ $rsmax-menu-shadow: 0 1px 2px rgba($rsmax-stage-bg, .08), 0 22px 44px -18px rgba
         &:hover,
         &:focus-within {
             background: var(--rsmax-key);
+        }
+
+        // Boost writes the row under the pointer for a fill of the brand colour: here the row is a tone of the panel.
+        &:hover,
+        &.unread:hover,
+        &:hover .content-item-footer .timestamp {
+            color: inherit;
         }
 
         // Not read yet.
@@ -8940,11 +9001,21 @@ $rsmax-dark-card: lighten($rsmax-dark-base, 6%);
         background: rgba($white, .08);
     }
 
+    // The outline of a field has to be seen against the menu: three to one.
     .rsmax-search-form .form-control {
-        border-color: rgba($white, .24);
+        border-color: rgba($white, .4);
         color: $white;
         background: rgba($white, .08);
     }
+
+    // The quiet outline button, the one plugins use most. Boost gives its text a light grey in dark mode
+    // and leaves its border in the dark grey of light mode, which is lost on a dark page. The same grey
+    // draws the outline of the buttons, boxes and pages of Moodle's new components.
+    .btn-outline-secondary {
+        border-color: var(--bs-btn-border-color);
+    }
+
+    --mds-border-interactive-secondary-default: #{rgba($white, .4)};
 
     .rsmax-enrol-block,
     .rsmax-enrol-card,

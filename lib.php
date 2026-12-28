@@ -220,6 +220,13 @@ function theme_rsmax_get_pre_scss($theme) {
             $scss .= '$' . $spec['variable'] . ': ' . $value . ";\n";
         }
     }
+    // Bootstrap writes in white on whatever it fills with the brand colour: the chosen option of a list, the
+    // open page of a list of pages, the tick of a checkbox. A light brand colour takes the dark text of the site.
+    $brand = \theme_rsmax\local\contrast::colour($settings, 'brandcolor', THEME_RSMAX_COLOURS['brandcolor']['default']);
+    $ink = \theme_rsmax\local\contrast::colour($settings, 'inkcolor', THEME_RSMAX_COLOURS['inkcolor']['default']);
+    if (!\theme_rsmax\local\contrast::wants_white($brand, $ink)) {
+        $scss .= '$component-active-color: ' . $ink . ";\n";
+    }
 
     $roundness = THEME_RSMAX_ROUNDNESS[$settings->roundness ?? 'soft'] ?? THEME_RSMAX_ROUNDNESS['soft'];
     $scss .= '$border-radius-sm: ' . $roundness[0] . ";\n";
